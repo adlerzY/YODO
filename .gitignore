@@ -15,3 +15,7 @@ personal-desk-backup*.json
 personal-desk-recovery*.txt
 *.pem
 *.key
+out-showcase/
+out-pages-demo/
+out-pages-playground/
+.desk-showcase-stage-*/

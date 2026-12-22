@@ -1,3 +1,4 @@
+import {buildReadOnly,readOnlyCss} from './showcase-readonly.mjs';
 import {dayIcons} from '../app/day-icons.mjs';
 import {spawnSync} from 'node:child_process';
 import {
@@ -8,9 +9,12 @@ import {dirname,isAbsolute,join,relative,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=realpathSync(dirname(dirname(fileURLToPath(import.meta.url))));
-const target=join(root,'out-pages');
+
 const outputMarker='.desk-pages-export.json';
-const [baseArg,...later]=process.argv.slice(2);
+const [baseArg,editionArg,...later]=process.argv.slice(2);
+const edition=editionArg?.slice('--edition='.length)||'local';
+if(editionArg&&!['--edition=demo','--edition=playground'].includes(editionArg))throw Error('Invalid static edition');
+const target=join(root,edition==='local'?'out-pages':'out-pages-'+edition);
 if(!baseArg?.startsWith('--base-path=')||later.length){
  throw new Error('Use npm run build:pages -- --base-path=/YOUR_REPOSITORY (or --base-path= for root hosting).');
 }
@@ -99,6 +103,22 @@ export default function DeskCloudSync(){
   if(from<0||to<0)throw new Error('Static seed anchor changed; verify fresh workspaces start empty.');
   return source.slice(0,from)+'function seed(){return {items:[],done:{},passes:{},boards:[]};}\n'+source.slice(to);
  });
+ if(edition!=='local'){
+  cpSync(join(root,'docs','assets','iran-lion-sun.svg'),join(stage,'public','flags','iran-lion-sun.svg'));
+  cpSync(join(root,'docs','demo','fixture.mjs'),join(stage,'app','sample-fixture.mjs'));
+  cpSync(join(root,'scripts','showcase-seed.mjs'),join(stage,'app','showcase-seed.mjs'));
+  staged('app/page.jsx',source=>{
+   const from=source.indexOf('function seed(){'),to=source.indexOf('function DayTitleBands(',from);
+   const seed="function seed(n){const l=new URLSearchParams(location.search).get('lang')==='fa'?'fa':'en';return showcaseSeed(n,l);}\n";
+   return (source.slice(0,from)+"import {showcaseSeed} from './showcase-seed.mjs';\n"+seed+source.slice(to)).replace('setData(snapshot.data);',"const requestedLanguage=new URLSearchParams(location.search).get('lang');setData(requestedLanguage==='fa'||requestedLanguage==='en'?{...snapshot.data,language:requestedLanguage}:snapshot.data);");
+  });
+  staged('app/layout.jsx',source=>source.replace('<body>', '<body><aside className="publicEdition"><a href="../">YODO</a> · '+(edition==='demo'?'Read-only demo / نسخهٔ نمایشی':'Local playground / محیط آزمایشی')+' · <a href="../'+(edition==='demo'?'playground':'demo')+'/">↗ '+(edition==='demo'?'Playground':'Demo')+'</a> · <a href="?lang=en" lang="en">🇺🇸 English</a> · <a href="?lang=fa" lang="fa"><img width="18" height="12" alt="" src="'+prefix+'/flags/iran-lion-sun.svg"/> فارسی</a></aside>'));
+  staged('app/style.css',s=>s+'\n.publicEdition{font:12px system-ui;padding:5px 12px;color:#ddd;background:#163524;text-align:center}.publicEdition a{color:#81ffab}\n');
+ }
+ if(edition==='demo'){
+  buildReadOnly(staged);
+  staged('app/style.css',s=>s+readOnlyCss);
+ }
  const namespace='desk-pages:'+(prefix||'/')+':';
  visit(join(stage,'app'),file=>{
   if(!/\.(?:mjs|js|jsx|css)$/.test(file))return;
@@ -107,7 +127,7 @@ export default function DeskCloudSync(){
    .replace(/(['"`])\/(fonts|docs|day-icons|icons)\//g,(_,quote,dir)=>quote+prefix+'/'+dir+'/')
    .replace(/url\(\/(fonts|docs|day-icons|icons)\//g,(_,dir)=>'url('+prefix+'/'+dir+'/')
    .replace(/(['"`])(yodo-(?:desk|personal-desk)[\w-]*)(?=['"`])/g,(_,quote,name)=>quote+namespace+name);
-  if(next!==source)writeFileSync(file,next);
+  const isolated=edition==='demo'?next.replace(/(?:window\.)?\blocalStorage\b/g,'({getItem:()=>null,setItem:()=>{},removeItem:()=>{}})'):next; if(isolated!==source)writeFileSync(file,isolated);
  });
  const env={...process.env,NEXT_TELEMETRY_DISABLED:'1'};
  for(const key of Object.keys(env))if(key.startsWith('DESK_CLOUD_')||key.startsWith('DESK_SUPABASE_')||key.startsWith('DESK_PUSH_'))delete env[key];

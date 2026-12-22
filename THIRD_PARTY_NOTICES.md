@@ -11,3 +11,5 @@
 - Review the actual staged file list. Check staged files for credentials, personal backups, and private screenshots. Never include a browser export, environment file, database dump, or a personal icon file in a public commit.
 - Verify static mode serves the app shell only; each browser starts with a separate local workspace. No data should be uploaded to a repository or a server implicitly.
 
+
+- Lion and Sun language flag: ConflictFan, CC0 1.0, https://commons.wikimedia.org/wiki/File:Lion_and_Sun_flag_(historical).svg (used as the Persian language icon).
