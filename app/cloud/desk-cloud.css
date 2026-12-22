@@ -1,0 +1,14 @@
+.deskCloudSync{min-width:0;border:1px solid var(--edge);background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:8px;margin-block:12px 0}
+.deskCloudHeading,.deskCloudActions,.deskCloudBackups>li{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.deskCloudHeading span,.deskCloudSync p,.deskCloudSync small{font-size:12px;color:var(--sub);margin:0;line-height:1.55}
+.deskCloudActions{justify-content:flex-start}
+.deskCloudSync button,.deskCloudSignin button{min-height:31px;font-size:12px}
+.deskCloudLink,.deskCloudConfirm{display:grid;gap:8px;border:1px solid var(--edge);padding:9px;border-radius:8px}
+.deskCloudLoginInline,.deskCloudSignin form{display:grid;gap:8px}
+.deskCloudBackups{display:grid;gap:5px;max-height:144px;overflow:auto;list-style:none;padding:0;margin:0}
+.deskCloudBackups>li{padding-block:3px;font-size:11px}
+.deskCloudSignin{max-width:390px;margin:12vh auto 20px;width:calc(100% - 24px);background:var(--panel);border:1px solid var(--edge);border-radius:13px;padding:20px;display:grid;gap:10px}
+.deskCloudSignin h1{font-size:19px;margin:0}
+.deskCloudSignin label{display:grid;gap:4px;font-size:13px}
+.deskCloudSignin input{border:1px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--text);min-height:38px;padding:5px 8px}
+.deskCloudSignin p{font-size:12px;color:var(--sub);margin:0}

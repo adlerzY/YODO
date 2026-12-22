@@ -1,0 +1,35 @@
+
+.deskArchive{width:100%;margin-inline:auto;max-width:1180px;padding:4px 0 24px;min-width:0;display:grid;align-content:start;gap:12px}
+.deskArchiveHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.deskArchiveHeader h2{display:flex;align-items:center;gap:7px;margin:0;font-size:17px}
+.deskArchiveHeader h2 svg{color:var(--sub)}
+.deskArchiveClear,.deskArchiveMore{font-size:11px;padding:5px 9px;color:var(--sub)}
+.deskArchiveTabs{width:max-content;max-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--bg);border:1px solid var(--edge);border-radius:9px}
+.deskArchiveTabs button{min-height:34px;background:transparent;border-color:transparent;padding:4px 9px;white-space:nowrap;font-size:12px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--sub)}
+.deskArchiveTabs small{font-size:10px;font-variant-numeric:tabular-nums;opacity:.72}
+.deskArchiveTabs button[aria-selected=true]{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+.deskArchiveTabs[data-frame-ready] button[aria-selected=true]{border-color:transparent;background:transparent}
+.deskArchiveTabPanel{min-width:0;border-radius:8px}
+.deskArchiveTabPanel[hidden]{display:none}
+.deskArchiveTabPanel:focus-visible{outline:2px solid var(--accent-edge);outline-offset:3px}
+.deskArchiveGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:7px}
+.deskArchiveCard{display:grid;gap:5px;min-width:0;padding:9px 10px;text-align:start;border:1px solid transparent;border-radius:9px;background:var(--panel-raised,var(--panel));color:var(--text);transition:background 150ms ease,border-color 150ms ease}
+.deskArchiveCard:hover,.deskArchiveCard:focus-visible{background:var(--hover,var(--panel));border-color:var(--accent-edge)}
+.deskArchiveCardHeader,.deskArchiveCardMeta{display:flex;align-items:center;gap:7px;min-width:0}
+.deskArchiveCardHeader strong,.deskArchivePreview,.deskArchiveCardMeta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deskArchiveCardHeader strong{font-size:13px;font-weight:650}
+.deskArchiveCardIcon{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;color:var(--sub);background:var(--bg)}
+.deskArchiveCardIcon[data-kind=note]{color:var(--accent)}
+.deskArchivePreview,.deskArchiveCardMeta{color:var(--sub);font-size:11px}
+.deskArchiveCardMeta{justify-content:space-between}
+.deskArchiveCardStatus{flex:none;color:var(--sub)}
+.deskArchiveCardStatus[data-state=done]{color:var(--accent)}
+.deskArchiveCardStatus[data-state=excused]{color:#e6bc61}
+.deskArchiveEmpty{margin:0;padding:22px 4px;color:var(--sub);font-size:13px}
+.deskArchiveMore{display:block;margin:10px auto 0}
+.deskArchive .deskRecovery[data-embedded]{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.deskArchive .deskRecovery[data-embedded] .deskRecoveryRow{border-color:transparent}
+.deskArchive .deskRecovery[data-embedded] .deskRecoveryList{grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr))}
+@media(max-width:480px){.deskArchiveTabs{width:100%}.deskArchiveTabs button{padding-inline:3px;font-size:11px;gap:4px}.deskArchiveGrid{gap:6px}}
+@media(prefers-reduced-motion:reduce){.deskArchiveCard{transition:none}}
+

@@ -1,0 +1,12 @@
+
+.knowledgeBank.knowledgeBare{min-width:0;background:transparent;border:0;border-radius:0}
+.knowledgeBare .knowledgeFilterBar{display:flex;align-items:center;gap:8px;flex:none;margin-block-end:9px}
+.knowledgeFilterBar small{color:var(--sub);font-size:11px}
+.knowledgeBare .knowledgeGrid{padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr));gap:10px}
+.knowledgeBare .knowledgeCard{background:var(--panel);border-color:var(--edge);text-align:start}
+.knowledgeBare .knowledgeCard:hover{background:var(--hover);border-color:var(--edge-hot,var(--edge))}
+.knowledgeBare .knowledgeFooter{display:flex;align-items:center;border:0;margin-block-start:5px}
+.knowledgeEmpty{display:grid;place-items:center;align-content:center;gap:8px;min-height:clamp(170px,45dvh,410px);color:var(--sub);font-size:13px;text-align:center;padding:15px}
+.knowledgeEmpty>svg{width:37px;height:37px;color:var(--accent);opacity:.65}
+@media(max-width:540px){.knowledgeBare .knowledgeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.knowledgeBare .knowledgeMeta .tag{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:320px){.knowledgeBare .knowledgeGrid{grid-template-columns:1fr}}

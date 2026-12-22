@@ -1,0 +1,8 @@
+
+.dayIconChoice[data-import-message]{position:relative}
+.dayIconChoice .dayIconImportStatus{
+ position:absolute;z-index:52;inset:auto 0 calc(100% + 6px) auto;width:max-content;max-width:min(235px,75vw);
+ color:var(--text);background:var(--panel-raised);border:1px solid var(--edge-hot);border-radius:8px;
+ padding:5px 8px;line-height:1.55;font-size:11px;white-space:normal;box-shadow:0 6px 20px #0007;
+}
+

@@ -1,0 +1,49 @@
+.annualReport{margin-top:16px;overflow:hidden}
+.annualReportHead{border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.annualReportActions,.annualReportOptions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.annualReportOptions{padding:9px 15px;border-bottom:1px solid var(--edge)}
+.annualReportOptions button[aria-pressed=true]{color:var(--accent);border-color:var(--accent-edge,var(--accent));background:var(--accent-wash,var(--panel))}
+.annualReportOptions small{margin-inline-start:auto;color:var(--sub)}
+.annualReportDays,.annualReportEntries{margin:0;padding:0;list-style:none}
+.annualReportDays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;gap:9px;padding:12px 15px}
+.annualReportDay{min-width:0;background:var(--bg);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.annualReportDayHead{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;gap:8px;border-bottom:1px solid var(--edge);font-size:14px}
+.annualReportDayHead small{display:block;color:var(--sub);font-size:12px}
+.annualReportDayHead button{padding:4px 8px;white-space:nowrap;font-size:12px}
+.annualReportEntries{padding-inline:10px}
+.annualReportEntries li{display:flex;align-items:start;gap:8px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--edge)}
+.annualReportEntries li:last-child{border-bottom:0}
+.annualReportEntries strong,.annualReportEntries p{white-space:pre-wrap;overflow-wrap:anywhere}
+.annualReportEntries p{color:var(--sub);margin-top:2px}
+.annualReportBadge{flex:none;padding:2px 6px;border-radius:4px;font-size:11px;background:var(--panel-raised,var(--panel));color:var(--sub)}
+.annualReportBadge.pass{color:#ffd191;background:#36291c}
+.annualReport{position:fixed;z-index:24;top:max(8px,11dvh);left:max(8px,calc((100vw - 670px)/2));width:min(670px,calc(100vw - 16px));max-height:min(78dvh,630px);margin-top:0;display:flex;flex-direction:column;background:var(--panel-raised,var(--panel));box-shadow:0 20px 60px #000b;border-radius:12px;animation:annualReportEnter 150ms ease-out both}
+.annualReportHead,.annualReportOptions{flex:none}
+.annualReportHead>div:first-of-type{margin-inline-end:auto}
+.annualReportDays{min-height:0;overflow:auto;overscroll-behavior:contain}
+.annualReport .annualReportGrip,.annualReport .annualReportGrip:hover,.annualReport .annualReportGrip:active{color:var(--sub);background:var(--panel);border-color:var(--edge);cursor:grab;touch-action:none;padding:3px 8px;line-height:1.55}
+.annualReport .annualReportGrip:active{cursor:grabbing}
+@keyframes annualReportEnter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.annualReport{animation:none}}
+
+.reportPerformance{min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 15px 14px;display:grid;align-content:start;gap:7px}
+.reportPerformance>p{margin:0;color:var(--sub);font-size:12px}
+.reportPeriod{border:1px solid var(--edge);background:var(--panel);border-radius:8px;overflow:hidden}
+.reportPeriod summary{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;cursor:pointer;padding:9px 11px;font-size:12px;list-style:none}
+.reportPeriod summary::after{content:"";width:6px;height:6px;border-inline-end:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 2px 3px;color:var(--sub)}
+.reportPeriod[open] summary::after{transform:rotate(225deg);margin-block-start:5px}
+.reportPeriod summary::-webkit-details-marker{display:none}
+.reportPeriod summary:hover{background:var(--bg)}
+.reportCounts{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.reportCount{display:inline-flex;align-items:center;gap:3px;color:var(--sub);white-space:nowrap;font-size:11px}
+.reportCount strong{color:inherit}
+.reportCountDot{display:inline-block;width:6px;height:6px;flex:none;border-radius:50%;background:var(--report-status)}
+.reportPeriodBar{display:flex;gap:2px;height:4px;margin:0 11px 6px;border-radius:8px;overflow:hidden}
+.reportPerformance .done{--report-status:var(--accent)}
+.reportPerformance .missed{--report-status:#8c929c}
+.reportPerformance .excused{--report-status:#d4a84e}
+.reportPeriodBar i{background:var(--report-status)}
+.reportCategories{list-style:none;margin:0;padding:0 11px 3px}
+.reportCategories li{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;border-top:1px solid var(--edge);padding:5px 0;font-size:11px;overflow-wrap:anywhere}
+.reportCategories li>span:first-child{min-width:0}
+

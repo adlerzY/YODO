@@ -1,0 +1,25 @@
+name: Verify static build
+on:
+  workflow_dispatch:
+  push:
+    branches: [showcase]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:pages -- --base-path=/YODO
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-build-verification
+          path: ./out-pages

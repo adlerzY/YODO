@@ -1,0 +1,20 @@
+
+.deskSearchShortcut{flex:none;padding:0 4px;border:1px solid var(--edge);border-radius:4px;color:var(--sub);font:10px/1.6 inherit;white-space:nowrap;direction:ltr}
+.deskSearchClose{flex:none}
+.deskSearch input::-webkit-search-cancel-button{appearance:none}
+.deskUnifiedResults header{gap:8px}
+.deskUnifiedResults .deskSearchRow:focus-visible,.deskUnifiedResults .deskSearchOccurrence:focus-visible{outline:1px solid var(--accent);outline-offset:-1px;background:var(--hover)}
+.deskSearchRow b{position:relative;padding-inline-end:15px}
+.deskSearchChevron{position:absolute;inset-inline-end:1px;color:var(--sub)}
+.deskSearchOccurrences{margin-inline:8px 0;border-inline-start:1px solid var(--edge)}
+.deskSearchOccurrences small{display:block;color:var(--sub);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.deskSearchCommands p{font-size:11px;color:var(--sub);margin:7px 7px 0}
+.deskSearchCommands:not(:first-child){border-top:1px solid var(--edge);margin-top:5px}
+@media(max-width:900px){.deskSearchShortcut{display:none}}
+
+.deskSearchDate{display:flex;align-items:center;gap:8px;padding:4px 8px 8px;font-size:12px;color:var(--sub)}
+
+.top .deskSearch{cursor:text}
+.top .deskSearch .deskSearchShortcut,.top .deskSearch .deskSearchIcon{cursor:pointer}
+:root[lang=fa] .top .deskSearch>input{text-align:right;direction:rtl}
+.top .deskSearchResults{cursor:default}

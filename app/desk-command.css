@@ -1,0 +1,7 @@
+body.deskFocusMode .top,body.deskFocusMode .deskFocusHide,.deskFocusMode .deskFocusHide{display:none!important}
+body.deskFocusMode .workspace,.workspace.deskFocusMode{width:100%;max-width:none;padding-inline:clamp(8px,2.4vw,36px);--desk-canvas-offset:48px}
+.deskFocusExit{display:none}
+body.deskFocusMode .deskFocusExit,.deskFocusMode .deskFocusExit{display:inline-flex;position:fixed;inset:auto 10px 10px auto;z-index:20}
+
+body.deskFocusMode .workspace .columns,.workspace.deskFocusMode .columns{grid-template-columns:minmax(0,1fr)}
+body.deskFocusMode .workspace .panel.focus,.workspace.deskFocusMode .panel.focus{min-height:calc(100dvh - 60px);padding-bottom:45px}

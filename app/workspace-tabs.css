@@ -1,0 +1,483 @@
+
+:root{--pad:clamp(7px,.65vw,14px)}
+.shell{width:calc(100% - var(--pad)*2);max-width:none}
+.top .head{width:calc(100% - var(--pad)*2);max-width:none}
+.deskWorkspaceTabs{--explorer-space:0px;display:flex;flex:none;min-width:0;height:37px;align-items:end;background:var(--panel);border-bottom:1px solid var(--edge);margin:0;width:100%;padding:0 6px;position:relative;z-index:5}
+.deskWorkspaceTabs[data-explorer-open]{--explorer-space:var(--explorer-width)}
+.deskWorkspaceTabs[data-explorer-side=left]{width:calc(100% - var(--explorer-space));margin-left:var(--explorer-space)}
+.deskWorkspaceTabs[data-explorer-side=right]{width:calc(100% - var(--explorer-space));margin-right:var(--explorer-space)}
+.deskWorkspaceTabScroll{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0;width:100%;height:100%}
+.deskWorkspaceTabScroll::-webkit-scrollbar{display:none}
+.deskWorkspaceHome,.deskNewFileTab{display:grid;place-items:center;flex:none;width:36px;height:32px;padding:0;border:1px solid transparent;background:transparent;color:var(--sub);border-radius:8px 8px 0 0}
+.deskWorkspaceHome[aria-selected=true]{background:var(--bg);color:var(--accent);border-color:var(--edge);border-bottom-color:var(--bg)}
+.deskWorkspaceHome:hover,.deskNewFileTab:hover{background:var(--hover);color:var(--accent)}
+.deskFileTab{height:32px;width:168px;max-width:210px;min-width:105px;display:flex;align-items:center;flex:0 1 auto;background:transparent;border:1px solid transparent;border-radius:8px 8px 0 0;color:var(--sub);overflow:hidden}
+.deskFileTab:hover{background:var(--hover)}
+.deskFileTab[data-active]{background:var(--bg);border-color:var(--edge);border-bottom-color:var(--bg);color:var(--text)}
+.deskFileTabOpen{min-width:0;flex:1;display:flex;align-items:center;gap:6px;border:0;background:transparent!important;color:inherit;padding:5px 7px;white-space:nowrap;font-size:12px}
+.deskFileTabOpen svg{flex:none;color:var(--sub)}
+.deskFileTab[data-active] .deskFileTabOpen svg{color:var(--accent)}
+.deskFileTabOpen span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.deskFileTabClose{display:grid;place-items:center;width:25px;height:25px;flex:none;border:0;background:transparent;color:var(--sub);padding:0;margin-inline-end:3px}
+.deskFileTabClose:hover{color:var(--text);background:var(--hover)}
+.deskFileTabClose svg{width:12px;height:12px}
+.workspace[data-explorer-side=right]:not([data-canvas-fit]),.workspace[data-explorer-side=left]:not([data-canvas-fit]){width:calc(100% - var(--explorer-space) - var(--pad)*2);max-width:none}
+.workspace[data-explorer-side] .knowledgeGrid,.workspace[data-explorer-side] .boardCards{width:100%;min-width:0}
+.deskFocusMode .deskWorkspaceTabs,.deskFocusMode .deskExplorer{display:none}
+body:has(>.top[data-dock=bottom])>.deskWorkspaceTabs{order:0}
+@media(max-width:680px){.deskWorkspaceTabs[data-explorer-side]{--explorer-space:0px}}
+@media(max-width:600px){.deskWorkspaceTabs{height:34px}.deskFileTab{min-width:82px;max-width:150px}.deskWorkspaceHome,.deskNewFileTab{width:31px;height:30px}}
+@media(prefers-reduced-motion:no-preference){body[data-explorer-motion]>.deskWorkspaceTabs{transition:width 280ms cubic-bezier(.22,.75,.22,1),margin-left 280ms cubic-bezier(.22,.75,.22,1),margin-right 280ms cubic-bezier(.22,.75,.22,1)}}
+dialog.entryDialog.noteDialog[data-note-metadata]{width:min(430px,calc(100vw - 24px));height:fit-content;max-height:calc(100dvh - 24px);inset:0;margin:auto;padding:12px;border:1px solid var(--edge-hot);border-radius:13px;background:var(--panel)}
+dialog.entryDialog.noteDialog[data-note-metadata]>form{display:flex;flex-direction:column;gap:8px;max-height:calc(100dvh - 48px);height:auto;padding:0}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryHeader{padding:3px 4px;display:flex;align-items:center;gap:6px}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryHeader .notePageBack{font-size:0;width:28px;min-width:28px;padding:2px;justify-content:center}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryHeader .notePageBack span{font-size:18px}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryHeader .notePageSettings{display:none}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryFormBody{display:block;width:100%;padding:0;overflow:auto;max-height:calc(100dvh - 115px)}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryTitleField,dialog.entryDialog.noteDialog[data-note-metadata] .entryContent,dialog.entryDialog.noteDialog[data-note-metadata] .notePageReadTitle{display:none!important}
+dialog.entryDialog.noteDialog[data-note-metadata] .noteMetadata{position:static;width:100%;max-height:none;box-shadow:none;padding:7px;border:0;background:transparent;overflow:visible}
+dialog.entryDialog.noteDialog[data-note-metadata] .noteMetadataHeader{display:none}
+
+dialog.entryDialog.noteDialog[data-note-metadata] .entryTypes,dialog.entryDialog.noteDialog[data-note-metadata] form>.entryActions{display:none!important}
+dialog.entryDialog.noteDialog[data-note-metadata]{min-height:0;height:fit-content!important;max-height:calc(100dvh - 24px)}
+dialog.entryDialog.noteDialog[data-note-metadata] .entryHeader{margin:0;min-height:36px}
+dialog.entryDialog.noteDialog[data-note-metadata] .notePageKind{font-size:13px;font-weight:650;color:var(--text)}
+dialog.entryDialog.noteDialog[data-note-metadata] .notePageHeaderActions .primary{font-size:12px;padding:5px 12px}
+.workspace[data-explorer-side][data-reader-page]{min-height:0;overflow:hidden}
+body:has(>.workspace[data-bank-fit])>.workspace[data-bank-fit][data-reader-page]{padding-block:4px 0}
+
+/* One always-visible sidebar control, physically adjacent to the file explorer. */
+.deskWorkspaceTabs{height:42px;direction:ltr;align-items:center;padding:0 6px;gap:4px}
+.deskWorkspaceTabScroll{direction:ltr;flex:1}
+:root[lang=fa] .deskWorkspaceTabScroll{direction:rtl}
+.workspaceExplorerToggle{display:grid;place-items:center;flex:none;width:43px;height:38px;padding:0;border:1px solid var(--edge);background:var(--panel-raised);color:var(--sub);border-radius:8px}
+.workspaceExplorerToggle svg{width:24px;height:24px}
+.workspaceExplorerToggle:hover,.workspaceExplorerToggle[aria-expanded=true]{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+.deskWorkspaceTabs[data-explorer-side=right] .workspaceExplorerToggle{order:2}
+.deskWorkspaceTabs[data-explorer-side=right] .workspaceExplorerToggle svg{transform:scaleX(-1)}
+body:has(.deskWorkspaceTabs) .deskExplorer .explorerToggle,body:has(.deskWorkspaceTabs) .deskExplorer .explorerReopen{display:none!important}
+.workspace[data-explorer-side] .deskArchive{max-width:none;width:100%;margin-inline:0}
+.workspace[data-explorer-side] .boardLibrary,.workspace[data-explorer-side] .knowledgeBank{width:100%;max-width:none}
+body.deskFocusMode>.workspace[data-explorer-side]{--explorer-space:0px!important}
+@media(min-width:681px) and (prefers-reduced-motion:no-preference){body[data-explorer-motion]>.workspace[data-explorer-side]{transition:width 280ms cubic-bezier(.22,.75,.22,1),margin-left 280ms cubic-bezier(.22,.75,.22,1),margin-right 280ms cubic-bezier(.22,.75,.22,1)}}
+@media(max-width:600px){.deskWorkspaceTabs{height:39px}.workspaceExplorerToggle{width:38px;height:34px}.workspaceExplorerToggle svg{width:22px;height:22px}}
+
+/* Desk is standalone; the content browser keeps its own persistent sidebar. */
+body:has(>.workspace[data-desk-fit])>.deskExplorer{display:none!important}
+body:has(>.workspace[data-desk-fit])>.deskWorkspaceTabs{display:none!important}
+.top[data-dock=top]>.head,.top[data-dock=bottom]>.head{width:calc(100% - 24px);max-width:none;margin-inline:12px}
+.workspace:not([data-explorer-side]){width:calc(100% - 24px);max-width:none;margin-inline:12px}
+.top[data-dock]:not([data-header-side]) .headerExplorerToggle{width:47px;height:40px;flex:none;display:grid;place-items:center;padding:0;border-radius:8px;color:var(--sub);background:var(--panel-raised);border:1px solid var(--edge)}
+.headerExplorerToggle svg{width:27px;height:27px;display:block}
+.headerExplorerToggle:hover,.headerExplorerToggle[aria-expanded=true]{background:var(--accent-wash);color:var(--accent);border-color:var(--accent-edge)}
+.headerExplorerToggle[data-explorer-side=right] svg{transform:scaleX(-1)}
+.top[data-header-side] .headerExplorerToggle{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:168px;height:46px;padding:7px 10px;color:var(--sub)}
+.top[data-header-side] .headerExplorerToggle::after{content:attr(data-side-label);font-size:12px}
+.deskWorkspaceTabs{padding:0 6px;gap:0;align-items:flex-end}
+.deskWorkspaceHome,.deskNewFileTab{width:43px;height:36px}
+.deskWorkspaceHome svg,.deskNewFileTab svg{width:21px;height:21px}
+.deskFileTab{height:36px}
+.deskFileTabOpen svg{width:19px;height:19px}
+.deskFileTabClose svg{width:15px;height:15px}
+body.deskFocusMode>.workspace[data-desk-fit]{width:calc(100% - 24px);margin-inline:12px}
+@media(max-width:600px){.top[data-dock=top]>.head,.top[data-dock=bottom]>.head,.workspace:not([data-explorer-side]){width:calc(100% - 14px);margin-inline:7px}.top[data-dock]:not([data-header-side]) .headerExplorerToggle{width:41px;height:36px}.headerExplorerToggle svg{width:24px;height:24px}}
+
+/* Same physical gutters for header and every section, open or closed. */
+:root{--pad:12px}
+.workspace[data-explorer-side=left]:not([data-canvas-fit]){width:calc(100% - var(--explorer-space) - 24px);margin-left:calc(var(--explorer-space) + 12px);margin-right:12px;max-width:none}
+.workspace[data-explorer-side=right]:not([data-canvas-fit]){width:calc(100% - var(--explorer-space) - 24px);margin-right:calc(var(--explorer-space) + 12px);margin-left:12px;max-width:none}
+body:has(>.workspace[data-bank-fit])>.workspace[data-bank-fit]{padding-block:8px 10px}
+.workspace[data-explorer-side] .deskArchive{width:100%;max-width:none;margin:0;padding:0 0 16px;display:grid;grid-template-columns:max-content minmax(0,1fr);align-content:start;align-items:center;gap:8px 12px}
+.workspace[data-explorer-side] .deskArchiveHeader{grid-column:1;align-self:center;gap:10px;justify-content:flex-start}
+.workspace[data-explorer-side] .deskArchiveHeader h2{font-size:15px;margin:0;white-space:nowrap}
+.workspace[data-explorer-side] .deskArchive>div:not(.deskArchiveTabPanel){grid-column:2;justify-self:start;min-width:0}
+.workspace[data-explorer-side] .deskArchiveTabPanel{grid-column:1/-1;width:100%;min-width:0}
+.workspace[data-explorer-side] .deskArchiveEmpty{padding:10px 0;text-align:start}
+body[data-explorer-motion]>.workspace[data-explorer-side],body[data-explorer-motion]>.deskWorkspaceTabs{transition:none!important}
+body:has(.deskExplorer[data-toggle-motion])>.workspace[data-explorer-side]{transition:none!important}
+body:has(.deskWorkspaceTabs) .deskExplorer .explorerToggle,body:has(.deskWorkspaceTabs) .deskExplorer .explorerReopen{display:none!important}
+@media(max-width:600px){:root{--pad:7px}.workspace[data-explorer-side=left]:not([data-canvas-fit]){width:calc(100% - var(--explorer-space) - 14px);margin-left:calc(var(--explorer-space) + 7px);margin-right:7px}.workspace[data-explorer-side=right]:not([data-canvas-fit]){width:calc(100% - var(--explorer-space) - 14px);margin-right:calc(var(--explorer-space) + 7px);margin-left:7px}.workspace[data-explorer-side] .deskArchive{grid-template-columns:1fr;gap:7px}.workspace[data-explorer-side] .deskArchive>div:not(.deskArchiveTabPanel){grid-column:1;justify-self:stretch}}
+
+/* Adaptive header: the navigation and calendar own their intrinsic width.
+   Search alone yields space, with an overlay field when its icon is opened. */
+@media(min-width:1051px){
+ .top[data-dock]:not([data-header-side]) .headLeft{min-width:max-content;flex-wrap:nowrap}
+ .top[data-dock]:not([data-header-side]) .headDate{flex-wrap:nowrap;min-width:max-content}
+}
+.top[data-dock]:not([data-header-side]) .headRight{container-type:inline-size;container-name:desktools;position:relative;min-width:0;gap:6px;flex-wrap:nowrap;justify-content:flex-end}
+.top[data-dock]:not([data-header-side]) .headRight>.headerSearchGroup{flex:0 1 380px;min-width:36px;width:auto}
+.top[data-dock]:not([data-header-side]) .headRight>.headerSearchGroup:has(.deskSearch[data-compact=true]:not([data-searching])){flex:0 0 36px}
+.top[data-dock]:not([data-header-side]) .headRight .deskSearch{max-width:none;min-width:36px;width:100%;height:38px;flex:1}
+.top[data-dock]:not([data-header-side]) .headRight .deskSearchIcon{flex:none}
+.top[data-dock]:not([data-header-side]) .headRight .deskSearch[data-searching]{min-width:min(310px,calc(100vw - 28px))}
+@container desktools (max-width:245px){
+ .top[data-dock]:not([data-header-side]) .deskSearchShortcut{display:none}
+}
+@container desktools (max-width:176px){
+ .top[data-dock]:not([data-header-side]) .headRight>.headerSearchGroup{flex:0 0 36px;width:36px}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch:not([data-searching]){width:36px;height:36px;padding:0;justify-content:center;cursor:pointer;gap:0}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch:not([data-searching])>input{width:1px;max-width:1px;min-width:0;flex:0 0 1px;opacity:0;padding:0}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch[data-searching]{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:min(310px,calc(100vw - 28px));z-index:27}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch[data-searching]>input{max-width:none;min-width:0;width:auto;flex:1;opacity:1;padding-inline:5px}
+}
+
+@media(max-width:680px){
+ .top[data-dock]:not([data-header-side])>.head{grid-template-columns:minmax(0,1fr);grid-template-areas:"links" "date" "tools";gap:5px;transition:none}
+ .top[data-dock]:not([data-header-side]) .headRight{justify-content:flex-end}
+ .top[data-dock]:not([data-header-side]) .headRight>.headerSearchGroup{flex:1 1 100%;width:auto}
+}
+@media(max-width:1050px){
+ .top[data-dock]:not([data-header-side]) .head:has(.deskSearch[data-searching]) .headerDateGroup,.top[data-dock]:not([data-header-side]) .head:has(.deskSearch:focus-within) .headDate{opacity:1;visibility:visible;pointer-events:auto}
+ .top[data-dock]:not([data-header-side]) .head:has(.deskSearch:focus-within) .headerSettings{width:36px;min-width:36px;opacity:1;visibility:visible;pointer-events:auto;border-width:1px}
+ .top[data-dock]:not([data-header-side]) .head:has(.deskSearch:focus-within) .headRight{gap:6px}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch[data-searching]{min-width:0}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearchResults{width:min(420px,calc(100vw - 24px));max-width:none}
+}
+/* Unified explorer title and document strip. The only toggle moves between
+   the explorer's inner edge and the same edge of the tab row. */
+.deskWorkspaceTabs{height:42px;padding:0 var(--pad);background:transparent;border-bottom:1px solid var(--edge);gap:7px;align-items:flex-end}
+.deskWorkspaceTabScroll{align-items:flex-end;padding-inline:7px;gap:6px;overflow-x:auto;overflow-y:hidden}
+.deskWorkspaceTabs>.workspaceExplorerToggle{align-self:center;width:40px;height:34px;border-radius:8px;background:transparent;border-color:transparent}
+.deskWorkspaceTabs>.workspaceExplorerToggle:hover{border-color:var(--edge-hot);background:var(--hover)}
+.deskWorkspaceTabs[data-explorer-side=left]>.workspaceExplorerToggle{order:-1}
+.deskWorkspaceTabs[data-explorer-side=right]>.workspaceExplorerToggle{order:2}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerToggle{display:grid!important;place-items:center;flex:none;width:40px;height:34px;padding:0;border-radius:8px;background:var(--accent-wash);color:var(--accent);border:1px solid var(--accent-edge)}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerToggle svg{width:24px;height:24px}
+body:has(.deskWorkspaceTabs) .deskExplorer .explorerHead{height:42px;min-height:42px;box-sizing:border-box;padding:0 var(--pad);border-bottom:1px solid var(--edge);display:flex;align-items:center}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-side=left] .explorerHead{direction:ltr}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-side=right] .explorerHead{direction:rtl}
+body:has(.deskWorkspaceTabs) .deskExplorer .explorerReopen{display:none!important}
+.deskWorkspaceHome,.deskFileTab{position:relative;overflow:visible;border-radius:10px 10px 0 0;height:35px;border:1px solid transparent;transition:background-color 140ms,color 140ms,border-color 140ms}
+.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active]{background:var(--bg);border-color:var(--edge);border-bottom-color:var(--bg);color:var(--text);z-index:1}
+.deskWorkspaceHome[aria-selected=true]{color:var(--accent)}
+.deskWorkspaceHome[aria-selected=true]::before,.deskWorkspaceHome[aria-selected=true]::after,.deskFileTab[data-active]::before,.deskFileTab[data-active]::after{content:"";position:absolute;bottom:-1px;width:8px;height:8px;pointer-events:none;border-bottom:1px solid var(--bg)}
+.deskWorkspaceHome[aria-selected=true]::before,.deskFileTab[data-active]::before{left:-8px;border-bottom-right-radius:8px;box-shadow:3px 3px 0 2px var(--bg),1px 1px 0 var(--edge)}
+.deskWorkspaceHome[aria-selected=true]::after,.deskFileTab[data-active]::after{right:-8px;border-bottom-left-radius:8px;box-shadow:-3px 3px 0 2px var(--bg),-1px 1px 0 var(--edge)}
+.deskFileTabOpen{height:100%;border-radius:9px 0 0 0}
+.deskNewFileTab{height:34px;border-radius:8px;align-self:center}
+.explorerTabs button{border-radius:8px;transition:background-color 140ms,color 140ms,border-color 140ms}
+.explorerTabs button[aria-pressed=true]{color:var(--accent);background:var(--accent-wash);border-color:var(--accent-edge)}
+@media(prefers-reduced-motion:reduce){.deskWorkspaceHome,.deskFileTab,.explorerTabs button{transition:none}}
+
+/* Tabs have their own outlines, not a rule underneath the Home icon.
+   The active file flows into the editor; quiet separators mark inactive tabs. */
+.deskWorkspaceTabs{border-bottom:0;box-shadow:none}
+.deskWorkspaceTabScroll{border-bottom:0}
+.deskWorkspaceHome,.deskFileTab{border-bottom:0}
+.deskWorkspaceHome[aria-selected=true]{border:1px solid var(--accent-edge);border-bottom:0;color:var(--accent)}
+.deskWorkspaceHome[aria-selected=true]::before,.deskWorkspaceHome[aria-selected=true]::after{display:none}
+.deskFileTab:not([data-active]){border-inline-end:1px solid var(--edge);border-radius:8px 8px 0 0}
+.deskFileTab[data-active]{border:1px solid color-mix(in srgb,var(--accent) 42%,var(--edge));border-bottom:0;color:var(--accent)}
+.deskFileTab[data-active]::before,.deskFileTab[data-active]::after{border-bottom:0}
+.deskFileTab[data-active]::before{box-shadow:3px 3px 0 2px var(--bg),1px 1px 0 color-mix(in srgb,var(--accent) 42%,var(--edge))}
+.deskFileTab[data-active]::after{box-shadow:-3px 3px 0 2px var(--bg),-1px 1px 0 color-mix(in srgb,var(--accent) 42%,var(--edge))}
+
+/* Narrow header still has a useful search field when the tools occupy a full row. */
+@media(max-width:680px){
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch:not([data-compact=true])>input{width:auto;max-width:none;min-width:0;flex:1;opacity:1;padding-inline:5px}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch:not([data-compact=true]){justify-content:flex-start;gap:6px}
+}
+@container desktools (max-width:210px){
+ .top[data-dock]:not([data-header-side]) .headRight>.headerSearchGroup{flex:0 0 36px;width:36px}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch:not([data-searching]){width:36px;height:36px;padding:0;justify-content:center;cursor:pointer;gap:0}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch:not([data-searching])>input{width:1px;max-width:1px;min-width:0;flex:0 0 1px;opacity:0;padding:0}
+}
+@container desktools (max-width:300px){
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch[data-searching]{position:absolute;inset-inline-end:0;top:calc(100% + 5px);bottom:auto;transform:none;width:min(310px,calc(100vw - 28px));z-index:27}
+ .top[data-dock=bottom]:not([data-header-side]) .headRight .deskSearch[data-searching]{top:auto;bottom:calc(100% + 5px)}
+ .top[data-dock]:not([data-header-side]) .headRight .deskSearch[data-searching]>input{max-width:none;min-width:0;width:auto;flex:1;opacity:1;padding-inline:5px}
+}
+
+/* Equal-height controls; every tab owns its top and side outline, and opens
+   directly into the document without a horizontal bottom rule. */
+.deskWorkspaceTabs{height:42px}
+.deskWorkspaceTabScroll{gap:5px;padding-inline:7px;align-items:flex-end}
+.deskWorkspaceHome,.deskNewFileTab{width:39px;height:35px;display:grid;place-items:center;align-self:flex-end;margin-bottom:0;border-radius:9px 9px 0 0;padding:0;box-sizing:border-box}
+.deskWorkspaceHome svg,.deskNewFileTab svg{width:20px;height:20px}
+.deskNewFileTab{border:1px solid transparent;border-bottom:0;color:var(--sub);background:transparent}
+.deskNewFileTab:hover{border-color:var(--edge-hot);background:var(--hover);color:var(--accent)}
+.deskWorkspaceHome:not([aria-selected=true]),.deskFileTab:not([data-active]){border:1px solid var(--edge);border-bottom:0}
+.deskFileTab{height:35px;border-bottom:0}
+.deskFileTab[data-active]{border-bottom:0}
+.deskFileTab[data-active]::before,.deskFileTab[data-active]::after{border:0}
+.deskNewTabLanding{min-height:0;flex:1;display:grid;place-items:center;height:100%;min-height:min(480px,65dvh)}
+.deskNewTabActions{display:grid;gap:8px;width:min(240px,calc(100% - 24px))}
+.deskNewTabActions>button{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--edge-hot,var(--edge));border-radius:24px;padding:10px 13px;min-height:42px;text-align:start;color:var(--text);font-size:13px;transition:background 140ms,border-color 140ms}
+.deskNewTabActions>button:hover,.deskNewTabActions>button:focus-visible{background:var(--hover);color:var(--accent);border-color:var(--accent-edge)}
+.deskNewTabActions>button svg{flex:none;color:var(--sub)}
+.deskNewTabActions>button:hover svg{color:var(--accent)}
+.deskNewTabActions>button span{flex:1}
+.deskNewTabActions kbd{font:11px/1.5 inherit;direction:ltr;white-space:nowrap;padding:1px 5px;border-radius:10px;background:var(--panel-raised);color:var(--sub)}
+
+/* Content sections use one desktop header: primary navigation, workspace
+   tabs, and a compact search/tools cluster. The desk keeps its calendar. */
+.top[data-library-header] .headerDateGroup,.top[data-library-header] .createMenuPrimary,.top[data-library-header] .headerCreateSpacer{display:none!important}
+.top[data-library-header]:not([data-header-side])>.head{grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-areas:"links files tools";align-items:center;gap:10px;height:60px;padding-block:0;min-height:60px}
+.top[data-library-header]:not([data-header-side]) .headLeft{min-width:0;width:auto;grid-area:links;display:flex;justify-content:flex-start;grid-column:auto}
+.top[data-library-header]:not([data-header-side]) .headLeft nav{width:auto;min-width:0;flex:none;display:flex;gap:4px;padding:4px}
+.top[data-library-header]:not([data-header-side]) .headLeft nav>button{width:auto;flex:none;min-height:34px;padding-inline:8px;white-space:nowrap}
+.top[data-library-header]:not([data-header-side]) .headRight{grid-area:tools;width:auto;min-width:120px;max-width:none;container-type:normal;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px;position:relative}
+.top[data-library-header]:not([data-header-side]) .headRight>.headerSearchGroup{width:36px;flex:0 0 36px;min-width:36px}
+.top[data-library-header]:not([data-header-side]) .headRight .deskSearch:not([data-searching]){width:36px;height:36px;min-width:36px;padding:0;justify-content:center;gap:0}
+.top[data-library-header]:not([data-header-side]) .headRight .deskSearch:not([data-searching]) input{width:1px;max-width:1px;min-width:0;flex:0 0 1px;opacity:0;padding:0}
+.top[data-library-header]:not([data-header-side]) .headRight .deskSearchShortcut{display:none}
+.top[data-library-header]:not([data-header-side]) .headRight .deskSearch[data-searching]{position:absolute;inset-inline-end:0;top:calc(100% + 10px);bottom:auto;transform:none;width:min(330px,calc(100vw - 24px));min-width:0;height:40px;z-index:31}
+.top[data-library-header]:not([data-header-side]) .headRight .deskSearch[data-searching] input{width:auto;max-width:none;min-width:0;flex:1;opacity:1;padding-inline:5px}
+.top[data-library-header][data-dock=bottom]:not([data-header-side]) .headRight .deskSearch[data-searching]{top:auto;bottom:calc(100% + 10px)}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs{grid-area:files;align-self:end;width:100%;margin:0;padding:0 3px;min-width:0;height:42px;z-index:22;overflow:visible;border:0;background:transparent;transform:translateY(1px)}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabScroll{height:100%;min-width:0;gap:6px;padding-inline:7px;align-items:flex-end}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs .deskWorkspaceHome,.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs .deskNewFileTab,.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs .deskFileTab{height:36px}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs .deskFileTab[data-active],.top[data-library-header]:not([data-header-side]) .deskWorkspaceHome[aria-selected=true]{background:var(--bg);box-shadow:0 2px 0 var(--bg)}
+.top[data-library-header][data-dock=bottom]:not([data-header-side]) .deskWorkspaceTabs{align-self:start;transform:translateY(-1px)}
+.top[data-library-header][data-dock=bottom]:not([data-header-side]) .deskWorkspaceTabScroll{align-items:flex-start}
+.top[data-library-header][data-dock=bottom]:not([data-header-side]) :is(.deskWorkspaceHome,.deskFileTab,.deskNewFileTab){align-self:flex-start;border-radius:0 0 9px 9px;border-top:0;border-bottom:1px solid var(--edge)}
+.top[data-library-header][data-dock=bottom] .deskFileTab[data-active]::before,.top[data-library-header][data-dock=bottom] .deskFileTab[data-active]::after{display:none}
+body:has(>.top[data-library-header]:not([data-header-side]))>.deskWorkspaceTabs{display:none!important}
+/* Integrated tabs share the navigation's upper alignment while their lower
+   edge merges smoothly into the content. */
+.top[data-library-header]:not([data-header-side])>.head{gap:7px}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs{height:60px;padding-inline:0}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabScroll{gap:8px;padding-inline:7px}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs :is(.deskWorkspaceHome,.deskNewFileTab,.deskFileTab){height:52px}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs :is(.deskWorkspaceHome,.deskNewFileTab){width:46px;padding-bottom:8px}
+.top[data-library-header]:not([data-header-side]) .deskFileTabOpen{padding-bottom:10px;align-items:center}
+.top[data-library-header]:not([data-header-side]) .deskFileTabClose{transform:translateY(-4px)}
+.top[data-library-header]:not([data-header-side]) .deskWorkspaceTabs>.workspaceExplorerToggle{align-self:center}
+.top[data-library-header][data-dock=top]:not([data-header-side]) .deskWorkspaceTabs :is(.deskWorkspaceHome,.deskFileTab,.deskNewFileTab){border-radius:11px 11px 0 0}
+.top[data-library-header][data-dock=top]:not([data-header-side]) :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active],.deskTabIndicator){--tab-outline:var(--accent-edge);border-color:var(--tab-outline);border-bottom:0;background:var(--bg);z-index:3;box-shadow:0 2px 0 var(--bg)}
+.top[data-library-header][data-dock=top]:not([data-header-side]) :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active],.deskTabIndicator)::before,
+.top[data-library-header][data-dock=top]:not([data-header-side]) :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active],.deskTabIndicator)::after{content:"";display:block;width:10px;height:10px;position:absolute;bottom:0;box-shadow:none;border:0;border-radius:0;pointer-events:none}
+.top[data-library-header][data-dock=top]:not([data-header-side]) :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active],.deskTabIndicator)::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 8.5px,var(--tab-outline) 9px 9.5px,var(--bg) 10px)}
+.top[data-library-header][data-dock=top]:not([data-header-side]) :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active],.deskTabIndicator)::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 8.5px,var(--tab-outline) 9px 9.5px,var(--bg) 10px)}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerHeadActions :is(.explorerBookmarkToggle,.explorerToggle){width:38px;height:36px;border-radius:9px}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerHeadActions{gap:7px}
+
+/* The desk and content library use identical header rails. */
+.top[data-dock]:not([data-header-side])>.head{
+ grid-template-columns:max-content minmax(0,1fr) 118px;
+ grid-template-areas:"links date tools";grid-template-rows:minmax(0,1fr);align-items:center;gap:8px;
+}
+.top[data-dock][data-library-header]:not([data-header-side])>.head{grid-template-areas:"links files tools"}
+.top[data-dock]:not([data-header-side])>.head{direction:rtl;column-gap:7px;align-items:center}
+.top[data-dock][data-library-header]:not([data-header-side])>.head{height:63px;min-height:0}
+.top[data-dock]:not([data-header-side])>.head .headLeft{
+ grid-area:links;min-width:0;width:100%;display:flex;justify-content:flex-start;align-items:center;gap:6px;overflow:visible;
+}
+.top[data-dock]:not([data-header-side])>.head .headLeft .headerMenuGroup{flex:0 1 auto;min-width:0}
+.top[data-dock]:not([data-header-side])>.head .headLeft nav{
+ display:flex;align-items:center;justify-content:flex-start;min-width:0;width:auto;max-width:100%;
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:none;gap:3px;padding:4px;
+}
+.top[data-dock]:not([data-header-side])>.head .headLeft nav::-webkit-scrollbar{display:none}
+.top[data-dock]:not([data-header-side])>.head .headLeft nav>button{
+ flex:none;width:auto;height:34px;min-height:34px;padding-inline:8px;white-space:nowrap;
+}
+.top[data-dock]:not([data-header-side])>.head .headLeft .createMenuPrimary{
+ flex:0 0 auto;width:auto;min-width:0;max-width:100%;
+}
+.top[data-dock]:not([data-header-side])>.head .headLeft .createMenuPrimary>.create{
+ height:34px;min-height:34px;width:auto;min-width:0;padding:0 9px;
+}
+.top[data-dock]:not([data-header-side])>.head .headerDateGroup{width:100%;min-width:0}
+.top[data-dock]:not([data-header-side])>.head .headDate{width:100%;min-width:0;justify-content:center}
+.top[data-dock]:not([data-header-side])>.head .headRight{
+ grid-area:tools;width:100%;min-width:0;max-width:none;justify-content:flex-end;align-items:center;gap:5px;
+ container-name:desktools;container-type:inline-size;direction:rtl;z-index:24;overflow:visible;
+}
+.top[data-dock]:not([data-header-side])>.head:has(.deskSearch[data-searching]) .headRight{gap:5px;z-index:32}
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSettings,
+.top[data-dock]:not([data-header-side])>.head .headRight>.deskLayoutControl,
+.top[data-dock]:not([data-header-side])>.head .headRight>.deskLayoutControl>.deskLayoutTrigger{
+ width:36px;min-width:36px;height:36px;flex:none;opacity:1;visibility:visible;pointer-events:auto;
+}
+.top[data-dock]:not([data-header-side])>.head:has(.deskSearch[data-searching]) .headRight>.headerSettings{
+ border-width:1px;width:36px;min-width:36px;opacity:1;visibility:visible;pointer-events:auto;
+}
+.top[data-dock]:not([data-header-side])>.head:has(.deskSearch[data-searching]) .headRight>.deskLayoutControl{
+ width:36px;min-width:36px;opacity:1;visibility:visible;pointer-events:auto;
+}
+
+/* The field sits in the source row before and after focus; only its width
+   animates. The flex wrapper never takes the expanding input's width. */
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup{
+ --search-local:100%;--search-popup-gap:13px;
+ position:relative;flex:0 1 270px;width:auto;min-width:36px;height:36px;
+}
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup:has(.deskSearch[data-compact=true]){
+ --search-local:36px;flex:0 0 36px;width:36px;
+}
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch,
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch[data-searching]{
+ position:absolute;left:0;right:auto;top:0;bottom:auto;inset-inline-start:auto;inset-inline-end:auto;
+ /* Expand toward the center from the tools track. */
+ inset:0 auto auto 0;transform:none;min-width:36px;max-width:none;width:var(--search-local);
+ height:36px;display:flex;align-items:center;justify-content:flex-start;direction:ltr;gap:5px;
+ background:var(--bg);z-index:1;transition:width 215ms cubic-bezier(.22,.75,.22,1),box-shadow 180ms ease;
+}
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch[data-searching]{
+ width:max(var(--search-local),min(375px,calc(100vw - 112px)));z-index:31;padding-inline:7px;
+ box-shadow:0 5px 15px #0005;
+}
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch[data-searching]>input{
+ flex:1;min-width:0;max-width:none;width:auto;opacity:1;padding-inline:4px;
+}
+.top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch[data-compact=true]:not([data-searching]){justify-content:center;gap:0;padding:0;cursor:pointer}
+.top[data-dock]:not([data-header-side])>.head .deskSearchResults{
+ left:0;right:auto;top:calc(100% + var(--search-popup-gap));bottom:auto;width:100%;min-width:0;max-width:none;
+ max-height:min(480px,65dvh,calc(100dvh - var(--desk-header-block) - 16px));transform-origin:12% 0;
+}
+.top[data-dock=bottom]:not([data-header-side])>.head .deskSearchResults{
+ top:auto;bottom:calc(100% + 13px);transform-origin:12% 100%;
+}
+@container desktools (max-width:210px){
+ .top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup{--search-local:36px;flex:0 0 36px;width:36px}
+ .top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch:not([data-searching]){justify-content:center;gap:0;padding:0;cursor:pointer}
+ .top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch:not([data-searching])>input{width:1px;flex:0 0 1px;opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .top .deskFileTab,.top .deskWorkspaceHome{transition:background-color 170ms ease,color 170ms ease,border-color 170ms ease,box-shadow 170ms ease}
+}
+@media(prefers-reduced-motion:reduce){
+ .top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch{transition:none}
+}
+
+
+:root[lang=fa] .top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch{direction:rtl}
+/* Use the full viewport instead of reserving unused gutters on both sides.
+   Content tabs start immediately after the main navigation, not in the
+   calendar's centered date slot. Header height stays unchanged. */
+html{scrollbar-gutter:auto}
+.top[data-dock]:not([data-header-side]){width:100%;margin-inline:0}
+.top[data-dock][data-library-header]:not([data-header-side])>.head{
+ /* The first and last tracks cover the physical sidebar even when
+    the menu collapses or the user resizes or moves the explorer. */
+ grid-template-columns:max-content minmax(0,1fr) var(--tools-track,118px);
+ grid-template-areas:"links files tools";gap:7px;
+}
+:root[lang=fa] .top[data-dock][data-library-header]:not([data-header-side])>.head:has(.deskWorkspaceTabs[data-explorer-open][data-explorer-side=right]) .headLeft,
+:root[lang=en] .top[data-dock][data-library-header]:not([data-header-side])>.head:has(.deskWorkspaceTabs[data-explorer-open][data-explorer-side=left]) .headLeft{
+ min-width:calc(var(--explorer-width) - var(--pad));
+}
+:root[lang=fa] .top[data-dock][data-library-header]:not([data-header-side])>.head:has(.deskWorkspaceTabs[data-explorer-open][data-explorer-side=left]),
+:root[lang=en] .top[data-dock][data-library-header]:not([data-header-side])>.head:has(.deskWorkspaceTabs[data-explorer-open][data-explorer-side=right]){
+ --tools-track:max(118px,calc(var(--explorer-width) - var(--pad)));
+}
+.top[data-dock]:not([data-header-side])>.head .headRight{
+ width:118px;justify-self:end;
+}
+@media(max-width:1050px){
+ .top[data-dock]:not([data-header-side])>.head,
+ .top[data-dock]:not([data-header-side])>.head:has(.deskSearch:focus-within,.deskSearch[data-searching]){
+  grid-template-rows:1fr;height:63px;padding:0;
+ }
+ .top[data-dock]:not([data-header-side],[data-library-header])>.head,
+ .top[data-dock]:not([data-header-side],[data-library-header])>.head:has(.deskSearch:focus-within,.deskSearch[data-searching]){
+  grid-template-areas:"links date tools";grid-template-columns:max-content minmax(0,1fr) 118px;
+ }
+ .top[data-dock]:not([data-header-side])>.head .headDate{min-width:0;overflow-x:auto;justify-content:safe center;scrollbar-width:none}
+
+}
+.top[data-dock][data-library-header]:not([data-header-side])>.head .headLeft{width:auto;min-width:0}
+.top[data-dock][data-library-header]:not([data-header-side])>.head .headLeft nav{max-width:none;flex:none}
+.top[data-dock][data-library-header]:not([data-header-side])>.head .deskWorkspaceTabs{width:100%;margin:0;min-width:0;padding:0 2px}
+.top[data-dock][data-library-header]:not([data-header-side])>.head .deskWorkspaceTabScroll{justify-content:flex-start}
+.deskWorkspaceTabScroll [role=tab]:focus-visible,.deskWorkspaceTabScroll .deskFileTabClose:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.top[data-dock]:not([data-header-side]) .headLeft:has(.headerDropdownMenu){position:relative;z-index:30}
+@media(pointer:coarse){
+ .deskWorkspaceTabScroll .deskFileTabClose{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .top[data-dock]:not([data-header-side]),.deskWorkspaceTabScroll{transition:none;scroll-behavior:auto}
+}
+@media(min-width:681px) and (max-width:1000px){
+ :root[lang=en] .top[data-dock]:not([data-header-side])>.head .headLeft nav>button{padding-inline:5px;font-size:12px}
+ :root[lang=en] .top[data-dock]:not([data-header-side])>.head .createMenuPrimary>.create{width:36px;padding:0;display:grid;place-items:center}
+ :root[lang=en] .top[data-dock]:not([data-header-side])>.head .createMenuPrimary>.create>span{display:none}
+ .top[data-dock]:not([data-header-side])>.head .headDate{gap:3px}
+ .top[data-dock]:not([data-header-side])>.head .headerDateAction{min-width:48px}
+}
+@media(min-width:1051px){
+ .top[data-dock]:not([data-header-side],[data-library-header])>.head{grid-template-columns:minmax(max-content,1fr) max-content minmax(118px,1fr)}
+}
+@media(min-width:1280px){
+ .top[data-dock]:not([data-header-side],[data-library-header])>.head .headRight{width:100%;max-width:352px}
+}
+/* Leave room between the controls and the divider. */
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerHead{
+ height:53px;min-height:53px;box-sizing:border-box;padding-block:6px 10px;align-items:center;
+}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerHeadActions{gap:7px;align-items:center}
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerHeadActions :is(.explorerBookmarkToggle,.explorerToggle){
+ width:36px;height:36px;min-height:36px;margin:0;
+}
+
+:root[lang=en] .top[data-dock]:not([data-header-side])>.head,
+:root[lang=en] .top[data-dock]:not([data-header-side])>.head :is(.headLeft,.headRight,.headDate,.headDate h1,.headerDateAction,.headerDropdown,.deskWorkspaceTabs){direction:ltr}
+:root[lang=en] .top[data-dock]:not([data-header-side])>.head .headRight>.headerSearchGroup>.deskSearch,
+:root[lang=en] .top[data-dock]:not([data-header-side])>.head .deskSearchResults{left:auto;right:0}
+@media(max-width:1000px){
+ .top[data-dock]:not([data-header-side],[data-library-header])>.head .headerDateGroup{display:flex;justify-content:center;z-index:23}
+ .top[data-dock]:not([data-header-side]) .headerDateGroup .headerDropdownTrigger{display:flex;gap:6px;align-items:center;width:auto}
+ .top[data-dock]:not([data-header-side]) .headerDateGroup .headerRailLabel{display:block;white-space:nowrap;font-size:12px}
+ .top[data-dock]:not([data-header-side]) .headerDateGroup .headerDropdownMenu{position:fixed;top:var(--desk-header-block);inset-inline:8px;max-width:none;max-height:calc(100dvh - 80px);overflow:auto}
+ .top[data-dock=bottom] .headerDateGroup .headerDropdownMenu{bottom:var(--desk-header-block)!important}
+ .top[data-dock]:not([data-header-side]) .headerDateContents{direction:ltr;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
+ .top[data-dock]:not([data-header-side]) .headerDateContents h1{flex-basis:100%;order:-1;display:grid;justify-items:center;gap:3px;text-align:center}
+ :root[lang=fa] .top .headerDateContents h1{direction:rtl}
+ .top[data-dock]:not([data-header-side]) .headerDateContents h1 small{color:var(--sub);font-size:12px}
+ .top[data-dock]:not([data-header-side]) .headerDateContents button{min-width:32px;min-height:34px;padding-inline:5px}
+}
+@media(max-width:760px){
+ .top[data-dock] .headLeft .createMenuPrimary>.create{width:34px;padding:0;display:grid;place-items:center}
+ .top[data-dock] .headLeft .createMenuPrimary>.create>span{display:none}
+}
+@media(max-width:680px){
+ /* A floating explorer never reserves a column in the header. */
+ :root[lang] .top[data-dock][data-library-header]:not([data-header-side])>.head:has(.deskWorkspaceTabs[data-explorer-open][data-explorer-side]){--tools-track:118px}
+ :root[lang] .top[data-dock][data-library-header]:not([data-header-side])>.head:has(.deskWorkspaceTabs[data-explorer-open][data-explorer-side]) .headLeft{min-width:0}
+ .top[data-dock][data-library-header]:not([data-header-side])>.head .deskWorkspaceTabScroll{gap:4px;padding-inline:5px}
+ .top[data-dock][data-library-header]:not([data-header-side]) .deskWorkspaceTabs :is(.deskWorkspaceHome,.deskNewFileTab){width:35px;min-width:35px}
+}
+
+/* Keep the add control beside the last tab and outside the scrollport. */
+.deskWorkspaceTabs .deskWorkspaceTabScroll{flex:0 1 auto;width:auto}
+:root[lang=fa] .deskWorkspaceTabs{direction:rtl}
+:root[lang=fa] .deskWorkspaceTabs[data-explorer-side=right]>.workspaceExplorerToggle{order:-1}
+:root[lang=fa] .deskWorkspaceTabs[data-explorer-side=left]>.workspaceExplorerToggle{order:2}
+.deskWorkspaceTabs[data-explorer-side=right]>.workspaceExplorerToggle{margin-left:auto}
+.deskWorkspaceTabs[data-explorer-side=left]>.workspaceExplorerToggle{margin-right:auto}
+:root[lang=fa] .deskWorkspaceTabs[data-explorer-side=right]>.workspaceExplorerToggle,
+:root[lang=en] .deskWorkspaceTabs[data-explorer-side=left]>.workspaceExplorerToggle{margin-inline:0}
+@media(max-width:480px){
+ .top[data-dock][data-library-header]:not([data-header-side])>.head .deskWorkspaceTabs{gap:2px;padding:0}
+ .deskWorkspaceTabs>.workspaceExplorerToggle{width:34px}
+ .deskWorkspaceTabs .deskFileTab{min-width:78px;width:125px}
+}
+
+/* Favor the tab's actual name when space is limited. */
+@media(max-width:1000px){
+ .top[data-dock] .deskWorkspaceTabs .deskFileTabOpen{gap:4px;padding-inline:5px}
+ .top[data-dock] .deskWorkspaceTabs .deskFileTabOpen svg{width:16px;height:16px}
+}
+@media(max-width:480px){
+ .top[data-dock] .deskWorkspaceTabs .deskFileTabOpen svg{display:none}
+ .top[data-dock] .deskWorkspaceTabs .deskFileTabOpen{font-size:11px;padding-inline:3px}
+ .top[data-dock] .deskWorkspaceTabs .deskFileTabClose{margin-inline-end:0}
+}
+
+:root[lang=en] .top[data-dock]:not([data-header-side]) .headDate h1{min-width:max-content}
+
+.deskWorkspaceTabScroll{position:relative;isolation:isolate}
+.deskTabIndicator{
+ display:none;position:absolute;left:0;pointer-events:none;box-sizing:border-box;
+ border:1px solid var(--accent-edge);border-bottom:0;border-radius:11px 11px 0 0;background:var(--bg)
+}
+.deskWorkspaceTabs[data-frame-moving] .deskWorkspaceTabScroll>.deskTabIndicator{display:block;z-index:0!important}
+.deskWorkspaceTabs[data-frame-moving] [data-frame-key]{z-index:1;transition:none}
+.deskWorkspaceTabs[data-frame-moving] :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active]){
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+}
+.deskWorkspaceTabs[data-frame-moving] :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active])::before,
+.deskWorkspaceTabs[data-frame-moving] :is(.deskWorkspaceHome[aria-selected=true],.deskFileTab[data-active])::after{display:none!important}
+.top[data-dock=bottom] .deskTabIndicator{border-radius:0 0 11px 11px;border-top:0;border-bottom:1px solid var(--accent-edge)}

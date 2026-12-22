@@ -1,0 +1,212 @@
+
+:root{--explorer-width:260px}
+.deskExplorer{position:fixed;top:var(--explorer-top,0px);bottom:var(--explorer-bottom,0px);width:var(--explorer-width);z-index:16;min-width:0;color:var(--text);isolation:isolate}
+.deskExplorer[data-side=left]{left:0}.deskExplorer[data-side=right]{right:0}
+.deskExplorer:not([data-open]){width:0}
+.explorerPane{width:var(--explorer-width);height:100%;display:flex;flex-direction:column;background:var(--panel);border-inline-end:1px solid var(--edge);overflow:hidden;transition:opacity 180ms ease,visibility 0s}
+.deskExplorer[data-side=right] .explorerPane{position:absolute;right:0;border-inline-end:0;border-inline-start:1px solid var(--edge)}
+.deskExplorer:not([data-open]) .explorerPane{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms,visibility 0s 200ms}
+.explorerHead{padding:9px 10px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.explorerHeading{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650}
+.explorerIcon{display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:1px solid transparent;background:transparent;color:var(--sub);border-radius:6px}
+.explorerIcon:hover{color:var(--accent);border-color:var(--edge-hot);background:var(--hover)}
+.explorerToolbar{display:flex;gap:3px;padding:0 10px 8px;align-items:center}
+.explorerTabs{display:flex;gap:4px;padding:0 9px 8px}
+.explorerTabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;padding:5px 6px;background:transparent;border-color:transparent;color:var(--sub)}
+.explorerTabs button[aria-pressed=true]{color:var(--accent);background:var(--accent-wash);border-color:var(--accent-edge)}
+.explorerTree{flex:1;min-height:0;overflow:auto;padding:3px 7px 12px;scrollbar-width:thin}
+.explorerRow{display:flex;align-items:center;position:relative;min-height:32px;border:1px solid transparent;border-radius:6px;padding-inline-start:calc(var(--tree-depth,0)*15px);gap:2px;min-width:0}
+.explorerRow:hover{background:var(--hover)}
+.explorerRow[data-active],.explorerRow[data-selected]{color:var(--accent);background:var(--accent-wash);border-color:var(--accent-edge)}
+.explorerRow[data-drop]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.explorerFile{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:5px 5px;text-align:start;border:0;background:transparent!important;color:inherit;font-size:12px;min-height:30px}
+.explorerFile>svg{flex:none;color:var(--sub)}
+.explorerRow[data-active] .explorerFile>svg,.explorerRow[data-selected] .explorerFile>svg{color:var(--accent)}
+.explorerFile>span:last-child,.explorerFile>span:nth-last-child(2){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.explorerFile small{margin-inline-start:auto;color:var(--sub);font-size:10px}
+.explorerChevronSpacer,.explorerFolderChevron{width:13px;height:13px;flex:none;display:grid;place-items:center;color:var(--sub)}
+:root[lang=fa] .explorerFolderChevron{transform:rotate(180deg)}
+.explorerFolderChevron[data-open]{transform:rotate(90deg)!important}
+.explorerRowMenu{display:grid;place-items:center;width:25px;height:25px;padding:0;border:0;background:transparent;color:var(--sub);opacity:0;flex:none}
+.explorerRow:hover .explorerRowMenu,.explorerRowMenu:focus-visible{opacity:1}
+.explorerRowMenu:hover{background:var(--hover);color:var(--accent)}
+.explorerTree[data-ctrl],.deskExplorer[data-ctrl] .explorerFile{cursor:crosshair}
+.explorerEmpty{font-size:12px;color:var(--sub);padding:14px 8px;line-height:1.75}
+.explorerLinkAdd{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;margin-bottom:8px;color:var(--accent);background:var(--accent-wash);border-color:var(--accent-edge)}
+.explorerSelection{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:8px;background:var(--panel-raised);font-size:11px}
+.explorerSelection button{padding:4px 6px;font-size:11px}
+.explorerReopen{position:absolute;top:50%;width:30px;height:44px;padding:0;display:grid;place-items:center;background:var(--panel);color:var(--sub);border:1px solid var(--edge);border-radius:0 8px 8px 0}
+.deskExplorer[data-side=right] .explorerReopen{right:0;border-radius:8px 0 0 8px}
+.explorerReopen:hover{color:var(--accent);border-color:var(--accent-edge)}
+.explorerContext{position:fixed;z-index:1500;min-width:180px;padding:5px;background:var(--panel-raised);border:1px solid var(--edge-hot);border-radius:10px;box-shadow:0 9px 30px #0007;display:grid;gap:2px}
+.explorerContext button{text-align:start;background:transparent;border-color:transparent;font-size:12px;padding:7px}
+.explorerContext button:hover{background:var(--hover);color:var(--accent)}
+.explorerContext .explorerDanger,.explorerDanger{color:#e98a8a}
+dialog.explorerActionDialog{width:min(380px,calc(100% - 24px));height:auto;max-height:80dvh;padding:14px;margin:auto;border-radius:12px}
+.explorerActionDialog form{display:grid;gap:12px;max-height:75dvh;padding:0}
+.explorerActionDialog header,.explorerActionDialog footer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0}
+.explorerActionDialog header h2{font-size:15px}
+.explorerActionDialog header button{padding:2px 7px}
+.explorerActionDialog footer{justify-content:flex-end}
+.explorerActionDialog p{font-size:13px;color:var(--sub)}
+.explorerChoices{display:grid;gap:3px;max-height:38dvh;overflow:auto}
+.explorerChoices button{display:flex;align-items:center;gap:7px;text-align:start;font-size:12px;padding:7px}
+.explorerChoices button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.explorerChoices button[aria-selected=true]{color:var(--accent);background:var(--accent-wash);border-color:var(--accent-edge)}
+.workspace[data-explorer-side]{--explorer-space:0px}
+.workspace[data-explorer-open]{--explorer-space:var(--explorer-width)}
+.workspace[data-explorer-side=left]:not([data-canvas-fit]){width:min(calc(100% - var(--explorer-space) - var(--pad)*2),1760px);margin-left:calc(var(--explorer-space) + var(--pad));margin-right:var(--pad)}
+.workspace[data-explorer-side=right]:not([data-canvas-fit]){width:min(calc(100% - var(--explorer-space) - var(--pad)*2),1760px);margin-right:calc(var(--explorer-space) + var(--pad));margin-left:var(--pad)}
+body:has(>.workspace[data-canvas-fit])>.workspace[data-canvas-fit][data-explorer-side=left]{width:calc(100% - var(--explorer-space));margin-left:var(--explorer-space);margin-right:0}
+body:has(>.workspace[data-canvas-fit])>.workspace[data-canvas-fit][data-explorer-side=right]{width:calc(100% - var(--explorer-space));margin-right:var(--explorer-space);margin-left:0}
+.workspace[data-explorer-side][data-reader-page]{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.noteInlineReader{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.noteInlineReader .entryHeader{flex:none;background:transparent;border:0;padding:6px 0 10px}
+.noteInlineReader .entryReaderBody{overflow:auto;min-height:0;flex:1;padding:20px 10px 70px}
+.noteInlineReader .entryReaderBody>.notePreview{width:min(100%,800px);margin:0 auto;background:transparent;border:0;padding:0;font-size:16px;line-height:1.9;max-height:none;user-select:text}
+.noteInlineReader .notePageTitle{width:min(100%,800px);margin:0 auto 15px;font-size:clamp(26px,4vw,40px);line-height:1.35;overflow-wrap:anywhere}
+.noteInlineReader .notePageLinks{width:min(100%,800px);margin:15px auto 0}
+@media(max-width:680px){.deskExplorer{z-index:17;--explorer-width:min(280px,86vw)}.workspace[data-explorer-side]{--explorer-space:0px!important}.deskExplorer[data-open] .explorerPane{box-shadow:0 12px 40px #0009}}
+@media(prefers-reduced-motion:reduce){.deskExplorer,.explorerPane,.workspace[data-explorer-side]{transition:none!important}}
+
+.noteInlineReader>article{display:flex;flex-direction:column;flex:1;min-height:0;height:100%}
+.noteInlineReader .entryHeader{flex:none;padding:6px 0 10px;background:transparent}
+.noteInlineReader .entryReaderBody{min-height:0;flex:1}
+.noteInlineReader .readerHeaderActions{display:flex}
+.noteInlineReader .readerEditPage{padding:5px 13px}
+@media(min-width:681px){body:has(>.workspace[data-bank-fit])>.workspace[data-bank-fit][data-reader-page]{min-height:0;overflow:hidden}}
+
+/* Keep these small action forms independent of the full entry editor layout. */
+dialog.explorerActionDialog{
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;
+ width:min(390px,calc(100vw - 24px));height:max-content;max-height:calc(100dvh - 24px);
+ padding:12px;border:1px solid var(--edge-hot,var(--edge));border-radius:11px;
+ overflow:auto;background:var(--panel);color:var(--text);box-shadow:0 16px 38px #0008;
+}
+dialog.explorerActionDialog[open]{animation:explorerDialogIn 160ms cubic-bezier(.22,.75,.22,1) both}
+dialog.explorerActionDialog>form{display:flex;flex-direction:column;align-items:stretch;gap:8px;max-height:none;padding:0;margin:0}
+.explorerActionDialog header,.explorerActionDialog footer{flex:none}
+.explorerActionDialog header button{display:grid;place-items:center;min-width:30px;min-height:30px}
+.explorerActionDialog>form>input,.explorerActionDialog footer button{min-height:34px}
+.explorerActionDialog footer button{font-size:12px;padding:4px 11px}
+.explorerActionDialog p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.explorerChoices{max-height:min(260px,48dvh);overscroll-behavior:contain}
+@keyframes explorerDialogIn{from{transform:translateY(4px) scale(.99);opacity:0}to{transform:none;opacity:1}}
+
+.explorerPane{border:0}
+.deskExplorer[data-side=left] .explorerPane{border-right:1px solid var(--edge)}
+.deskExplorer[data-side=right] .explorerPane{border:0;border-left:1px solid var(--edge)}
+
+.explorerHead{padding:7px 8px 4px;gap:3px}
+.explorerToolbar{gap:2px;padding:0 8px 6px}
+.explorerTabs{padding:0 8px 6px}
+.explorerTree{padding:3px 6px 8px}
+.explorerRow{min-height:28px;padding-inline-start:calc(var(--tree-depth,0)*13px);transition:background-color 130ms ease,border-color 130ms ease,color 130ms ease}
+.explorerFile{min-height:26px;padding:3px 5px}
+.explorerRowMenu{width:24px;height:24px}
+.explorerFolderChevron{transition:transform 150ms ease}
+.explorerReopen{top:12px;width:28px;height:34px}
+.deskExplorer[data-side=right] :is(.explorerReopen,.explorerToggle) svg{transform:scaleX(-1)}
+.explorerTreePage{animation:explorerPageIn 140ms ease-out both}
+@keyframes explorerPageIn{from{opacity:.55;transform:translateY(2px)}to{opacity:1;transform:none}}
+
+.explorerVault{position:relative;flex:none;border-top:1px solid var(--edge);padding:5px 7px;background:var(--panel)}
+.explorerVaultTrigger{width:100%;display:flex;align-items:center;gap:7px;min-height:34px;color:var(--sub);background:transparent;border-color:transparent;text-align:start;padding:4px 6px;font-size:12px}
+.explorerVaultTrigger:is(:hover,[aria-expanded=true]){color:var(--text);background:var(--hover);border-color:var(--edge-hot,var(--edge))}
+.explorerVaultTrigger span,.explorerVaultMenu button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.explorerVaultTrigger svg:last-child{transform:rotate(-90deg);transition:transform 150ms ease}
+.explorerVaultTrigger[aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+.explorerVaultMenu{position:absolute;inset:auto 7px calc(100% + 4px);z-index:3;display:grid;gap:4px;padding:5px;background:var(--panel-raised);border:1px solid var(--edge-hot,var(--edge));border-radius:9px;box-shadow:0 9px 22px #0008;animation:explorerVaultIn 150ms ease-out both}
+.explorerVaultList{max-height:min(235px,44dvh);overflow:auto;overscroll-behavior:contain}
+.explorerVaultMenu button{width:100%;display:flex;align-items:center;gap:6px;min-height:29px;font-size:12px;text-align:start;padding:4px 6px;background:transparent;border-color:transparent}
+.explorerVaultMenu button:is(:hover,[aria-pressed=true]){background:var(--accent-wash);color:var(--accent);border-color:var(--accent-edge)}
+.explorerVaultActions{padding-top:3px;border-top:1px solid var(--edge)}
+@keyframes explorerVaultIn{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .explorerTreePage,.explorerVaultMenu,dialog.explorerActionDialog[open]{animation:none}
+ .explorerBranch,.explorerRow,.explorerFolderChevron,.explorerVaultTrigger svg:last-child{transition:none}
+}
+.deskExplorer{--sidebar-shift:-8px}
+.deskExplorer[data-side=right]{--sidebar-shift:8px}
+.deskExplorer .explorerPane{transform:none;transition:opacity 160ms ease,transform 190ms cubic-bezier(.22,.75,.22,1),visibility 0s}
+.deskExplorer:not([data-open]) .explorerPane{transform:translateX(var(--sidebar-shift));transition:opacity 160ms ease,transform 190ms cubic-bezier(.22,.75,.22,1),visibility 0s 190ms}
+@media(min-width:681px) and (prefers-reduced-motion:no-preference){
+ body:has(.deskExplorer[data-toggle-motion]) .workspace[data-explorer-side]{
+  transition:width 210ms cubic-bezier(.22,.75,.22,1),margin-left 210ms cubic-bezier(.22,.75,.22,1),margin-right 210ms cubic-bezier(.22,.75,.22,1)
+ }
+}
+.explorerTabs button{min-width:0;min-height:30px}
+.explorerTabs button svg{flex:none}
+.explorerFile .explorerItemName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.explorerFile .explorerBookmarked{display:grid;place-items:center;flex:none;color:var(--accent);opacity:.7}
+.explorerBranch{animation:explorerPageIn 130ms ease-out both}
+@media(prefers-reduced-motion:reduce){.explorerBranch{animation:none}}
+
+.explorerHead{padding:9px 10px 6px;min-width:0;gap:6px;border-bottom:1px solid var(--edge)}
+.explorerHeading{min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:650}
+.explorerIcon,.explorerTabs button{display:grid;place-items:center;min-height:34px;padding:0}
+.explorerIcon{width:34px;height:34px}
+.explorerIcon svg,.explorerTabs button svg{width:21px;height:21px}
+.explorerToolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 9px 4px}
+.explorerToolbar .explorerIcon{width:100%}
+.explorerTabs{gap:4px;padding:3px 9px 6px}
+.explorerTabs button{border:1px solid transparent}
+.explorerTabs button:hover:not([aria-pressed=true]){background:var(--hover);color:var(--text);border-color:var(--edge)}
+.explorerTree{padding-inline:7px;overscroll-behavior:contain}
+.explorerRow{margin-block:1px;min-height:29px}
+.explorerFile{min-height:27px;font-size:12px;gap:6px}
+.explorerFolder>.explorerFile{font-weight:620}
+.explorerRow[data-active]:not([data-selected]){
+ background:color-mix(in srgb,var(--accent) 8%,var(--panel));
+ color:var(--text);border-color:color-mix(in srgb,var(--accent) 26%,var(--edge));
+}
+.explorerRow[data-active]:not([data-selected])>.explorerFile>svg{color:var(--accent)}
+.explorerRow[data-active] .explorerFolderChevron{color:var(--accent)}
+.explorerRow[data-selected]{box-shadow:inset 0 0 0 1px var(--accent-edge)}
+.explorerRowMenu:focus-visible,.explorerFile:focus-visible,.explorerVaultTrigger:focus-visible{outline-offset:-2px}
+.explorerReopen{width:31px;height:37px}
+.explorerVaultMenu{max-height:min(350px,calc(100dvh - var(--explorer-top,0px) - var(--explorer-bottom,0px) - 48px));overflow:auto;overscroll-behavior:contain}
+.explorerContext{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+
+/* Persistent split view. Resize properties update once per animation frame,
+   without rerendering the React tree or animating grid widths during drag. */
+:root{--explorer-width:var(--explorer-drag-width,clamp(172px,var(--explorer-preferred-width,260px),min(480px,46vw)))}
+@media(min-width:681px){
+ .deskExplorer[data-open] .explorerResizeHandle{display:block}
+ .explorerResizeHandle{display:none;position:absolute;top:0;bottom:0;width:10px;z-index:4;cursor:col-resize;touch-action:none;outline:none}
+ .deskExplorer[data-side=left] .explorerResizeHandle{right:-5px}
+ .deskExplorer[data-side=right] .explorerResizeHandle{left:-5px}
+ .explorerResizeHandle::after{content:"";position:absolute;inset:0 auto 0 4px;width:2px;border-radius:4px;background:var(--accent);opacity:0;transition:opacity 140ms}
+ .explorerResizeHandle:is(:hover,:focus-visible)::after,body[data-explorer-resizing] .explorerResizeHandle::after{opacity:1}
+ body[data-explorer-resizing]{cursor:col-resize!important;user-select:none!important}
+ body[data-explorer-resizing] :is(.workspace,.deskWorkspaceTabs,.deskExplorer,.explorerPane){transition:none!important}
+ body[data-explorer-resizing] .explorerPane{opacity:var(--explorer-resize-opacity,1)}
+ body[data-explorer-resizing] .explorerToolbar{overflow:hidden}
+}
+@media(max-width:680px){.explorerResizeHandle{display:none}}
+
+/* One compact header switch: bookmark mode toggles back to the file tree. */
+.explorerHeadActions{display:flex;align-items:center;gap:5px;flex:none}
+.explorerHeadActions .explorerBookmarkToggle{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px}
+.explorerBookmarkToggle[aria-pressed=true]{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+.explorerBookmarkToggle[aria-pressed=true] svg{fill:var(--accent-wash)}
+.explorerHeadActions .explorerBookmarkToggle svg{width:21px;height:21px}
+.explorerToolbar{padding-block:7px 5px}
+.explorerHead[data-drop]{border-color:var(--accent);background:var(--accent-wash);box-shadow:inset 0 0 0 1px var(--accent)}
+.deskExplorer[data-resize-snap=hold] .explorerResizeHandle::after{width:3px;box-shadow:0 0 0 2px var(--accent-wash)}
+.deskExplorer[data-resize-snap=closing] .explorerResizeHandle::after{opacity:.55}
+
+/* Give the sidebar header real breathing room even alongside the workspace tabs. */
+.deskExplorer .explorerHead,
+body:has(.deskWorkspaceTabs) .deskExplorer .explorerHead{
+ height:auto;min-height:53px;flex:none;gap:8px;
+ padding:8px clamp(10px,var(--pad,12px),14px);
+}
+.deskExplorer .explorerHeadActions{gap:7px}
+.deskExplorer .explorerHeadActions :is(.explorerBookmarkToggle,.explorerToggle),
+body:has(.deskWorkspaceTabs) .deskExplorer[data-open] .explorerHeadActions :is(.explorerBookmarkToggle,.explorerToggle){
+ width:36px;height:36px;min-height:36px;border-radius:8px;
+}
+.deskExplorer .explorerToolbar{gap:5px;padding:8px clamp(10px,var(--pad,12px),14px) 7px}
+.deskExplorer .explorerTabs{gap:5px;padding:0 clamp(10px,var(--pad,12px),14px) 7px}
+.deskExplorer :is(.explorerToolbar .explorerIcon,.explorerTabs button){height:36px;min-height:36px}

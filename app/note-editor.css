@@ -1,0 +1,158 @@
+
+.noteStudio{display:grid;grid-template-rows:auto auto 1fr auto;min-width:0;background:var(--bg);color:var(--text);border-radius:11px}
+.noteStudio .noteTools{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px}
+.noteModes,.noteFormat{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.noteModes{border:1px solid var(--edge);border-radius:8px;padding:2px;background:var(--bg)}
+.noteStudio .noteModes button,.noteStudio .noteExpand,.noteStudio .noteFormat button{min-height:31px;border-radius:6px;padding:4px 8px;font-size:12px}
+.noteStudio .noteModes button{background:transparent;border-color:transparent}
+.noteStudio .noteModes button[aria-pressed=true]{background:var(--accent-wash);color:var(--accent);border-color:var(--accent-edge)}
+.noteExpand span{font-size:15px;line-height:1}
+.noteFormat{padding:5px 8px;border-bottom:1px solid var(--edge);background:var(--panel-raised)}
+.noteStudio .noteFormat button{padding:2px 6px;min-width:30px;background:transparent;border-color:transparent;font-family:system-ui,sans-serif}
+.noteStudio .noteFormat button:hover{background:var(--hover);border-color:var(--edge-hot);color:var(--accent)}
+.noteFormat button[data-group-start]{border-inline-start-color:var(--edge)}
+.noteFormat button[data-command=bold]{font-weight:750}
+.noteFormat button[data-command=italic]{font-style:italic}
+.notePanes{display:grid;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr)}
+.noteStudio[data-mode=split] .notePanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.noteStudio[data-mode=preview]{grid-template-rows:auto 1fr auto}
+.noteStudio .notePanes>textarea{width:100%;height:auto;min-height:230px;padding:12px 15px;border:0;border-radius:0;background:transparent;resize:vertical;line-height:1.75;color:inherit}
+.noteStudio .notePanes>textarea:focus-visible{outline-offset:-2px}
+.notePanes>.notePreview{min-width:0;max-height:min(480px,65dvh);overflow:auto;overscroll-behavior:contain}
+.noteStudio[data-mode=split] .notePreview{border-inline-start:1px solid var(--edge)}
+.noteStatus{display:flex;align-items:center;justify-content:space-between;padding:4px 9px;border-top:1px solid var(--edge);background:var(--panel-raised);font-size:11px;color:var(--sub)}
+.notePreview :is(h2,h3,h4,h5,h6){margin:1em 0 .45em;line-height:1.35}
+.notePreview :is(h2,h3,h4,h5,h6):first-child{margin-block-start:0}
+.notePreview h2{font-size:1.45em}.notePreview h3{font-size:1.25em}.notePreview h4{font-size:1.1em}
+.notePreview blockquote{background:var(--accent-wash);padding-block:7px;border-radius:5px}
+.notePreview pre{max-width:100%;overflow:auto;tab-size:2;background:var(--panel-raised);padding:11px;border:1px solid var(--edge);border-radius:8px;white-space:pre}
+.notePreview pre code{padding:0;background:transparent}
+.notePreview hr{border:0;border-top:1px solid var(--edge);margin-block:14px}
+.notePreview a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.notePreview :is(ul,ol){padding-inline-start:1.45rem;margin-block:8px}
+.notePreview li[data-task]{list-style:none}.notePreview li input{margin-inline-end:4px;accent-color:var(--accent)}
+dialog.entryDialog.noteDialog:has(.noteStudio[data-expanded]){
+ width:100vw;max-width:none;height:100dvh;max-height:100dvh;inset:0;margin:0;border:0;border-radius:0;overflow:hidden;
+}
+dialog.entryDialog.noteDialog:has(.noteStudio[data-expanded])>form{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:9px;height:100%;max-width:1520px;margin:auto;padding:clamp(7px,2vw,20px)
+}
+dialog.entryDialog.noteDialog:has(.noteStudio[data-expanded])>form>:not(.entryHeader, .noteStudio, .entryActions, label){display:none}
+dialog.entryDialog.noteDialog:has(.noteStudio[data-expanded]) .entryActions>button:not([type=submit]){display:none}
+.noteStudio[data-expanded] .notePanes>textarea{min-height:0;height:100%;resize:none}
+.noteStudio[data-expanded] .notePanes>.notePreview{min-height:0;max-height:none}
+@media(max-width:570px){
+ .noteStudio .noteTools{padding:4px;gap:4px}
+ .noteStudio .noteModes button,.noteStudio .noteExpand{padding-inline:5px;font-size:11px}
+ .noteStudio[data-mode=split] .notePanes{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+ .noteStudio[data-mode=split] .notePanes>.notePreview{border-inline-start:0;border-top:1px solid var(--edge)}
+ .noteStudio[data-mode=split]:not([data-expanded]) .notePanes{height:480px}
+ .noteStudio[data-mode=split] .notePanes>textarea{height:100%;min-height:0;resize:none}
+}
+.noteStudio:not([data-expanded]){grid-template-rows:minmax(0,1fr) auto}
+.noteStudio:not([data-expanded]) .notePanes>textarea{
+ min-height:108px;max-height:42dvh;padding:9px 11px;font-size:13px;
+}
+.noteStudio:not([data-expanded]) .notePanes>.notePreview{
+ min-height:108px;max-height:42dvh;padding:9px 11px;font-size:13px;
+}
+.noteCompactActions{
+ display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:3px 6px;
+ border-top:1px solid var(--edge);
+}
+.noteStudio .noteCompactActions button{
+ min-height:27px;padding:2px 6px;background:transparent;border-color:transparent;
+ color:var(--sub);font-size:11px;
+}
+.noteStudio .noteCompactActions button:is(:hover,[aria-pressed=true]){
+ background:var(--hover);color:var(--accent);border-color:var(--edge);
+}
+.noteCompactActions .noteExpand span{font-size:12px}
+
+dialog.entryDialog.noteDialog:has(.entryFormBody>.entryContent>.noteStudio[data-expanded])>form{
+ grid-template-rows:auto minmax(0,1fr) auto;
+}
+dialog.entryDialog.noteDialog:has(.entryFormBody>.entryContent>.noteStudio[data-expanded])>form>:not(.entryHeader,.entryFormBody,.entryActions){
+ display:none;
+}
+dialog.entryDialog.noteDialog:has(.entryFormBody>.entryContent>.noteStudio[data-expanded])>form>.entryFormBody{
+ display:grid;grid-template-rows:auto minmax(0,1fr);align-content:stretch;gap:8px;
+ min-width:0;min-height:0;max-height:none;overflow:hidden;padding:0;
+}
+dialog.entryDialog.noteDialog:has(.entryFormBody>.entryContent>.noteStudio[data-expanded]) .entryFormBody>:not(label,.entryTitleField,.entryContent){
+ display:none;
+}
+dialog.entryDialog.noteDialog:has(.entryFormBody>.entryContent>.noteStudio[data-expanded]) .entryFormBody>.entryContent{
+ display:flex;flex-direction:column;min-width:0;min-height:0;
+}
+dialog.entryDialog.noteDialog:has(.entryFormBody>.entryContent>.noteStudio[data-expanded]) .entryContent>.noteStudio{
+ flex:1 1 0;min-height:0;
+}
+
+.entryReader .readerHeaderActions{display:flex;align-items:center;gap:5px;flex:none}
+.entryReader .readerReadToggle{font-size:12px;white-space:nowrap;color:var(--sub)}
+.entryReader .readerReadToggle:hover{color:var(--accent);border-color:var(--accent-edge)}
+dialog.entryDialog.entryReader[data-reading]{width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;border-radius:0;background:var(--bg)}
+.entryReader[data-reading]>article{height:100%;display:flex;flex-direction:column;min-height:0;max-height:none}
+.entryReader[data-reading] .entryHeader{flex:none;padding:12px var(--pad);background:var(--panel);border-bottom:1px solid var(--edge)}
+.entryReader[data-reading] .entryReaderBody{min-height:0;flex:1;max-height:none;overflow:auto;padding:28px var(--pad) 80px}
+.entryReader[data-reading] .entryReaderBody>.notePreview{width:min(100%,800px);margin:0 auto;max-height:none;background:transparent;border:0;font-size:16px;line-height:1.9;user-select:text}
+.entryReader[data-reading] .entryActions{display:none}
+.entryReader[data-reading] .entryReaderBody :is(h2,h3,h4){margin-block:1.25em .5em}
+.entryReader[data-reading] .entryReaderBody p{margin-block:0 .9em}
+.noteStudio[data-mode=read] .notePanes>.notePreview{width:min(100%,820px);margin-inline:auto;padding:22px clamp(14px,3vw,34px);font-size:16px;line-height:1.85}
+dialog.noteDialog:has(.noteStudio[data-mode=read][data-expanded]) .entryFormBody>label,dialog.noteDialog:has(.noteStudio[data-mode=read][data-expanded]) .entryTitleField,dialog.noteDialog:has(.noteStudio[data-mode=read][data-expanded]) form>.entryActions{display:none!important}
+dialog.noteDialog:has(.noteStudio[data-mode=read][data-expanded]) form>.entryFormBody{display:flex;flex-direction:column}
+dialog.noteDialog:has(.noteStudio[data-mode=read][data-expanded]) .entryFormBody>.entryContent{flex:1;min-height:0}
+
+/* Native page-style notes: no framed modal, no date wall, no giant settings form. */
+dialog.entryDialog.noteDialog[data-note-page]{width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--bg)}
+dialog.entryDialog.noteDialog[data-note-page]>form{height:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:0;min-height:0}
+dialog.entryDialog.noteDialog[data-note-page] .entryHeader{padding:10px var(--pad);background:var(--panel);border-bottom:1px solid var(--edge);min-height:55px;gap:8px;display:flex;align-items:center}
+.notePageBack{display:flex;align-items:center;gap:7px;white-space:nowrap;min-height:34px;padding:5px 9px;color:var(--sub)}
+.notePageBack span{font-size:18px;line-height:1}
+.notePageKind{font-size:12px;color:var(--sub);flex:1;text-align:center;min-width:0}
+.notePageHeaderActions{display:flex;align-items:center;gap:6px;flex:none}
+.notePageHeaderActions .notePageSettings{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.notePageHeaderActions button{min-height:34px}
+.notePageHeaderActions .primary{padding:5px 16px}
+dialog.entryDialog.noteDialog[data-note-page] .entryTypes,dialog.entryDialog.noteDialog[data-note-page] form>.entryActions{display:none!important}
+dialog.entryDialog.noteDialog[data-note-page] .entryFormBody{width:min(100%,1000px);max-width:100%;max-height:none;min-height:0;margin-inline:auto;padding:clamp(15px,3vw,44px) var(--pad) 14px;overflow:auto;display:flex;flex-direction:column;gap:10px;align-content:stretch;position:static}
+dialog.entryDialog.noteDialog[data-note-page] .entryTitleField{display:block;margin:0}
+dialog.entryDialog.noteDialog[data-note-page] .entryTitleField>span{display:none}
+dialog.entryDialog.noteDialog[data-note-page] .entryTitleField>input{width:100%;border:0;border-radius:0;background:transparent;outline:0;font-size:clamp(25px,3.8vw,40px);font-weight:750;padding:2px 0 7px;line-height:1.35;color:var(--text)}
+dialog.entryDialog.noteDialog[data-note-page] .entryTitleField>input:focus{border:0;outline:0}
+dialog.entryDialog.noteDialog[data-note-page] .notePageReadTitle{display:none;margin:0;font-size:clamp(25px,3.8vw,40px);line-height:1.4}
+dialog.entryDialog.noteDialog[data-note-page]:has(.noteStudio[data-mode=read]) .notePageReadTitle{display:block}
+dialog.entryDialog.noteDialog[data-note-page]:has(.noteStudio[data-mode=read]) .entryTitleField,dialog.entryDialog.noteDialog[data-note-page]:has(.noteStudio[data-mode=read]) .notePageHeaderActions .primary,dialog.entryDialog.noteDialog[data-note-page]:has(.noteStudio[data-mode=read]) .notePageHeaderActions .notePageSettings{display:none}
+dialog.entryDialog.noteDialog[data-note-page] .entryContent{display:flex;flex-direction:column;flex:1 1 0;min-height:280px}
+.entryMetadata{display:contents}
+.noteMetadata{position:absolute;z-index:10;inset-block-start:62px;inset-inline-end:var(--pad);width:min(360px,calc(100% - var(--pad)*2));max-height:calc(100dvh - 80px);overflow:auto;background:var(--panel);border:1px solid var(--edge-hot);border-radius:11px;padding:12px;box-shadow:0 12px 30px #0007;display:grid;gap:10px}
+.noteMetadata[hidden]{display:none}
+.noteMetadata .entryMetaRow{grid-template-columns:1fr!important}
+.noteMetadata .entryMetaFields{grid-template-columns:1fr 1fr}
+.noteMetadata .noteMetadataHeader{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650}
+.noteMetadata .noteMetadataHeader button{padding:3px 8px;line-height:1.3}
+.noteMetadata .noteKindToggle{display:flex;align-items:center;gap:5px}
+.noteMetadata .noteKindToggle>button{flex:1;font-size:12px;padding:6px}
+.noteMetadata .noteKindToggle>button[aria-pressed=true]{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+.noteMetadata .noteMetaActions{display:flex;gap:5px;flex-wrap:wrap}
+.noteMetadata .noteMetaActions button{font-size:12px}
+.noteStudio[data-page-editor]{background:transparent;flex:1;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;border-radius:0}
+.noteStudio[data-page-editor] .noteTools{padding:4px 0}
+.noteStudio[data-page-editor] .noteModes{border:0;padding:0;background:transparent}
+.noteStudio[data-page-editor] .noteFormat{background:transparent;border:0;gap:2px;padding:5px 0 9px;border-bottom:1px solid color-mix(in srgb,var(--edge) 60%,transparent)}
+.noteStudio[data-page-editor] .notePanes{min-height:230px;flex:1}
+.noteStudio[data-page-editor] .notePanes>textarea{padding:14px 0;min-height:260px;max-height:none;height:100%;line-height:1.85;font-size:16px;resize:none;background:transparent;outline:none}
+.noteStudio[data-page-editor] .notePanes>textarea:focus-visible{outline:none}
+.noteStudio[data-page-editor] .notePanes>.notePreview{min-height:260px;max-height:none;background:transparent;border:0;font-size:16px;line-height:1.85;padding:14px 0}
+.noteStudio[data-page-editor] .noteStatus{border:0;background:transparent;padding-inline:0;color:var(--sub)}
+.noteStudio[data-page-editor][data-mode=read] .notePanes>.notePreview{width:100%;padding:14px 0}
+.noteStudio[data-page-editor][data-mode=preview],.noteStudio[data-page-editor][data-mode=read]{grid-template-rows:auto minmax(0,1fr) auto}
+.entryReader[data-reading] .notePageTitle{width:min(100%,800px);margin:0 auto 15px;font-size:clamp(27px,4vw,42px);line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+.entryReader[data-reading] .entryReaderBody{padding-top:clamp(20px,4vw,48px)}
+.entryReader[data-reading] .entryHeader{display:flex;align-items:center;gap:8px}
+.entryReader[data-reading] .entryReaderBody>.notePreview{padding:0}
+.entryReader[data-reading] .notePageLinks{width:min(100%,800px);margin:18px auto 0}
+.entryReader[data-reading] .readerEditPage{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+@media(max-width:570px){dialog.entryDialog.noteDialog[data-note-page] .entryHeader{padding:8px 10px}.notePageKind{font-size:10px}.notePageHeaderActions .primary{padding-inline:9px}.notePageBack{padding-inline:6px}}

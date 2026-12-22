@@ -1,0 +1,133 @@
+.inlineNote{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;background:var(--bg);color:var(--text);isolation:isolate}
+.inlineNoteBar{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;min-height:41px;padding:4px 11px;border-bottom:1px solid var(--edge);background:var(--panel)}
+.inlineNotePath{min-width:0;display:flex;align-items:center;gap:6px;color:var(--sub);font-size:11px;white-space:nowrap}
+.inlineNotePath>svg{flex:none}
+.inlineNotePath>b{color:var(--edge-hot);font-weight:400}
+.inlineNoteCrumb{color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.inlineNoteActions{display:flex;align-items:center;gap:2px;flex:none}
+.inlineNoteActions .inlineNoteAction{display:grid;place-items:center;min-width:29px;height:29px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--sub)}
+.inlineNoteActions .inlineNoteAction:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:var(--accent-edge,var(--edge-hot));background:var(--accent-wash,var(--hover))}
+.inlineNoteScroll{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+.inlineNotePaper{width:min(calc(100% - 48px),760px);min-height:100%;margin-inline:auto;padding-block:clamp(22px,6vh,60px) 28px}
+.inlineNotePaper .inlineNoteTitle{display:block;width:100%;min-width:0;margin:0 0 12px;padding:0 0 5px;border:0;border-radius:0;background:transparent;color:var(--text);font-family:inherit;line-height:1.4;font-weight:700;font-size:clamp(26px,4vw,36px);text-align:start;overflow-wrap:anywhere;box-shadow:none}
+.inlineNoteTitle::placeholder,.inlineNoteText::placeholder{color:var(--sub);opacity:.7}
+.inlineNotePaper input.inlineNoteTitle:focus-visible,.inlineNotePaper .inlineNoteText:focus-visible{outline:none}
+.inlineNotePaper .inlineNoteTitle:focus,.inlineNotePaper .inlineNoteText:focus{caret-color:var(--accent)}
+.inlineNotePaper .inlineNoteText{display:block;width:100%;min-width:0;min-height:clamp(180px,46vh,550px);field-sizing:content;resize:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text);font:inherit;font-size:15px;line-height:1.9;overflow-wrap:anywhere}
+.inlineNotePaper .notePreview{min-height:200px;margin:0;padding:0;border:0;background:transparent;font-size:15px;line-height:1.9;overflow-wrap:anywhere}
+.inlineNoteLinks{margin-block:14px 0}
+.inlineNoteLinks:empty{display:none}
+.inlineNoteStatus{display:flex;flex:none;justify-content:flex-end;align-items:center;gap:11px;min-height:25px;padding:2px 11px;border-top:1px solid var(--edge);background:var(--panel);color:var(--sub);font-size:10px;line-height:1.35}
+@media(max-width:600px){
+ .inlineNotePaper{width:calc(100% - 28px);padding-block:19px 24px}
+ .inlineNotePaper .inlineNoteText,.inlineNotePaper .notePreview{font-size:14px}
+ .inlineNoteBar{padding-inline:7px}
+}
+
+
+/* Bare document canvas with a compact breadcrumb toolbar and source-on-focus preview. */
+.inlineNoteBar{margin:4px 6px 0;padding:4px 8px;min-height:40px;border:1px solid var(--edge);border-radius:8px;background:transparent;}
+.inlineNotePath{font-size:12px;gap:8px;padding-inline:3px}
+.inlineNotePath>svg{width:17px;height:17px;color:var(--sub)}
+.inlineNoteActions .inlineNoteAction{width:32px;min-width:32px;height:32px;flex:none}
+.inlineNotePaper{width:min(calc(100% - 48px),760px);padding-block:clamp(25px,6vh,60px) 28px}
+.inlineNotePaper .inlineNoteTitle{font-size:clamp(27px,4vw,36px);margin-bottom:17px;padding-bottom:0}
+.inlineNotePaper input.inlineNoteTitle:focus-visible{outline:none}
+.inlineNotePaper .inlineNoteText{font-size:16px;line-height:1.75;min-height:clamp(170px,42vh,430px);letter-spacing:normal}
+.inlineNoteRendered{position:relative;min-width:0;min-height:clamp(170px,42vh,430px)}
+.inlineNoteRendered[data-editable]{cursor:text}
+.inlineNoteRendered > .notePreview{min-height:0;font-size:16px;line-height:1.75}
+.inlineNoteRendered .notePreview :is(h2,h3,h4,h5,h6){margin:1.1em 0 .35em;font-weight:690;line-height:1.4;color:var(--text)}
+.inlineNoteRendered .notePreview > :first-child{margin-block-start:0}
+.inlineNoteRendered .notePreview h2{font-size:1.67em}
+.inlineNoteRendered .notePreview h3{font-size:1.38em}
+.inlineNoteRendered .notePreview h4{font-size:1.16em}
+.inlineNoteRendered .notePreview :is(ul,ol){padding-inline-start:1.6em;margin-block:.6em}
+.inlineNoteRendered .notePreview li{padding-inline-start:.15em}
+.inlineNoteRendered .notePreview li:not([data-task])::marker{color:var(--sub)}
+.inlineNoteRendered .notePreview li input{vertical-align:middle}
+.inlineNoteRendered .notePreview a{color:var(--accent);text-decoration:none}
+.inlineNoteRendered .notePreview a:hover{text-decoration:underline}
+.inlineNoteRendered .notePreview blockquote{border-inline-start-color:var(--accent-edge,var(--edge));background:transparent}
+.inlineNotePaper ::selection{background:var(--accent-wash);color:var(--text)}
+.inlineNoteRendered .inlineNoteEmpty{margin:0;color:var(--sub);font-size:16px;opacity:.7}
+.inlineNoteRendered .inlineNoteEditSource{
+ display:inline-flex;align-items:center;gap:4px;position:absolute;inset-block-start:0;inset-inline-end:0;
+ min-height:25px;padding:2px 4px;border:0;border-radius:4px;color:var(--sub);background:var(--bg);
+ font-size:10px;opacity:0;transition:opacity 120ms ease;
+}
+.inlineNoteEditSource>svg{width:14px;height:14px}
+.inlineNoteRendered:hover .inlineNoteEditSource,.inlineNoteRendered .inlineNoteEditSource:focus-visible{opacity:1}
+.inlineNoteRendered .inlineNoteEditSource:hover{color:var(--accent)}
+@media(max-width:600px){
+ .inlineNoteBar{margin:3px 4px 0;padding-inline:5px}
+ .inlineNotePath{font-size:11px;gap:5px}
+ .inlineNotePaper{width:calc(100% - 30px);padding-block:20px 24px}
+ .inlineNotePaper .inlineNoteText,.inlineNoteRendered>.notePreview,.inlineNoteRendered .inlineNoteEmpty{font-size:15px}
+ .inlineNoteRendered .inlineNoteEditSource>span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.inlineNoteRendered .inlineNoteEditSource{transition:none}}
+
+/* Current-note toolbar: navigation, breadcrumb, concise document commands. */
+.inlineNoteBar{
+ display:flex;gap:8px;min-height:44px;margin:0;padding:4px 9px;
+ border:0;border-bottom:1px solid var(--edge);border-radius:0;background:transparent;
+}
+.inlineNoteHistory{padding-inline-end:6px;border-inline-end:1px solid var(--edge)}
+.inlineNotePath{flex:1 1 auto;min-width:0;gap:6px;overflow:hidden}
+.inlineNotePathStep{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
+.inlineNotePathStep>span{display:block;max-width:130px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.inlineNotePathStep>b{flex:none;color:var(--sub);opacity:.58;font-weight:400}
+.inlineNoteCrumb{font-weight:550;flex:1 1 55px}
+.inlineNoteActions .inlineNoteAction{width:30px;min-width:30px;height:30px}
+.inlineNoteActions .inlineNoteAction>svg{width:18px;height:18px}
+.inlineNoteActions .inlineNoteAction:disabled{opacity:.33;cursor:default}
+.inlineNoteActions .inlineNoteAction:disabled:hover{background:transparent;color:var(--sub);border-color:transparent}
+.inlineNotePaper .inlineNoteTitle{margin-block-end:19px}
+@media(max-width:540px){
+ .inlineNoteBar{gap:4px;padding-inline:4px}
+ .inlineNoteHistory{padding-inline-end:2px}
+ .inlineNoteActions{gap:0}
+ .inlineNoteActions .inlineNoteAction{width:27px;min-width:27px;height:30px}
+ .inlineNoteActions .inlineNoteAction>svg{width:16px;height:16px}
+ .inlineNotePath{gap:4px;padding-inline:0}
+ .inlineNotePathStep{gap:4px}
+ .inlineNotePathStep>span{max-width:54px}
+ .inlineNotePath>svg{display:none}
+}
+
+/* Unboxed note header; adapt to the actual editor pane, not the outer window. */
+.inlineNote{container-type:inline-size;container-name:inline-note}
+.inlineNote>.inlineNoteBar{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;
+ min-width:0;gap:8px;margin:0;padding:4px 8px;min-height:42px;
+ background:transparent;border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none;
+}
+.inlineNote>.inlineNoteBar[data-history]{grid-template-columns:max-content minmax(0,1fr) max-content}
+.inlineNote>.inlineNoteBar .inlineNoteHistory{padding:0;border:0}
+.inlineNote>.inlineNoteBar .inlineNotePath{
+ display:flex;align-items:center;min-width:0;min-height:30px;width:auto;
+ overflow:hidden;text-align:start;padding:0;
+}
+.inlineNotePathStep{max-width:min(28%,132px)}
+.inlineNotePathStep>span{max-width:100%}
+.inlineNoteCrumb{min-width:0}
+.inlineNote>.inlineNoteBar .inlineNoteActions{align-items:center;gap:2px;max-width:100%;line-height:1}
+.inlineNote>.inlineNoteBar .inlineNoteAction{width:32px;min-width:32px;height:32px}
+@container inline-note (max-width: 520px){
+ .inlineNote>.inlineNoteBar{gap:4px;padding-inline:5px}
+ .inlineNote>.inlineNoteBar .inlineNoteAction{width:31px;min-width:31px;height:34px}
+ .inlineNotePath>svg{display:none}
+ .inlineNotePathStep:not(:nth-last-child(2)){display:none}
+ .inlineNotePathStep{max-width:35%}
+}
+@container inline-note (max-width: 390px){
+ .inlineNote>.inlineNoteBar,.inlineNote>.inlineNoteBar[data-history]{
+  grid-template-columns:minmax(0,1fr) max-content;column-gap:4px;row-gap:0;
+ }
+ .inlineNote>.inlineNoteBar .inlineNoteHistory{grid-column:1;grid-row:1}
+ .inlineNote>.inlineNoteBar .inlineNoteCommands{grid-column:2;grid-row:1;justify-self:end}
+ .inlineNote>.inlineNoteBar .inlineNotePath{grid-column:1/-1;grid-row:2;min-height:23px;padding-inline:3px}
+ .inlineNote>.inlineNoteBar .inlineNoteAction{width:36px;min-width:36px;height:34px}
+ .inlineNotePathStep{max-width:35%}
+}

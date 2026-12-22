@@ -1,0 +1,18 @@
+{
+  "name": "personal-desk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "node scripts/build-desk-pages.mjs",
+    "preview:pages": "node scripts/preview-desk-pages.mjs",
+    "start": "next start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}

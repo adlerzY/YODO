@@ -1,0 +1,35 @@
+/* One gutter and one physical border box for the moving selection. */
+.tabFrame.tabFrameMeasured{
+ --tab-gutter:4px;
+ box-sizing:border-box;
+ padding:var(--tab-gutter);
+ gap:var(--tab-gutter);
+}
+.tabFrame.tabFrameMeasured[data-frame-ready]::before{
+ box-sizing:border-box;
+ margin:0;
+ right:auto;
+ bottom:auto;
+}
+.tabFrame.tabFrameMeasured > button{
+ box-sizing:border-box;
+ min-inline-size:0;
+ margin:0;
+ justify-content:center;
+ text-align:center;
+}
+.tabFrame.tabFrameMeasured.deskSettingsTabs > button{
+ padding-inline:3px;
+}
+.top .headLeft nav.tabFrameMeasured,.focus .focusTabBar.tabFrameMeasured{
+ padding:var(--tab-gutter);
+ gap:var(--tab-gutter);
+}
+.tabFrame.tabFrameMeasured > button:focus-visible{
+ outline-offset:-2px;
+}
+
+.tabFrame.tabFrameMeasured:not([data-frame-moving])::before{transition:none}
+@media(prefers-reduced-motion:reduce){
+ .tabFrame.tabFrameMeasured::before,.tabFrame.tabFrameMeasured>button{transition:none}
+}

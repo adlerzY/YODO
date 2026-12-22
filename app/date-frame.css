@@ -1,0 +1,18 @@
+/* A single uninterrupted frame travels between dates, without intercepting interaction. */
+.calendar .month,.history .year{position:relative}
+.dateSelectionFrame{
+ position:absolute;left:0;top:0;width:var(--frame-w,0);height:var(--frame-h,0);
+ transform:translate3d(var(--frame-x,0),var(--frame-y,0),0);
+ border:1px solid var(--accent);border-radius:8px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);
+ opacity:0;visibility:hidden;pointer-events:none;z-index:3;box-sizing:border-box;
+}
+.dateSelectionFrame[data-ready]{opacity:1;visibility:visible}
+.dateSelectionFrame[data-motion]{transition:transform 245ms cubic-bezier(.22,.82,.22,1),width 245ms cubic-bezier(.22,.82,.22,1),height 245ms cubic-bezier(.22,.82,.22,1)}
+.yearSelectionFrame{border-radius:4px;box-shadow:none}
+.calendar .month:has(.dateSelectionFrame[data-ready])>.day[aria-pressed=true]:not(:focus-visible){outline:none;box-shadow:none}
+.calendar .month:has(.dateSelectionFrame[data-ready])>.day[aria-pressed=true]:not([data-highlight]):not(:focus-visible){border-color:var(--edge)}
+.history .year:has(.dateSelectionFrame[data-ready])>.mark.picked:not(:focus-visible){outline:none}
+.history .year:has(.dateSelectionFrame[data-ready])>.mark.picked:not([data-highlight]):not(:focus-visible){border-color:var(--edge)}
+.calendar .month>.day{transition:background-color 155ms ease,border-color 155ms ease}
+.history .year>.mark{transition:background-color 130ms ease,border-color 130ms ease}
+@media(prefers-reduced-motion:reduce){.dateSelectionFrame,.calendar .month>.day,.history .year>.mark{transition:none!important}}

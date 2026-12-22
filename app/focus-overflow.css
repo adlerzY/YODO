@@ -1,0 +1,17 @@
+
+.focusOverflow{min-width:0;position:relative}
+.focusOverflowBody{min-width:0;overflow:clip;overscroll-behavior:contain}
+.focusOverflowBody[data-expanded]{overflow:hidden auto}
+.focusOverflowContent{display:flow-root;min-width:0}
+.focusOverflowContent [data-focus-clipped]{visibility:hidden}
+.focusOverflowActions{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:center;padding:4px 9px 6px;visibility:hidden;pointer-events:none}
+.focusOverflowActions[data-visible]{visibility:visible;pointer-events:auto}
+.focusOverflowActions>button{display:flex;align-items:center;gap:4px;padding:3px 10px;min-height:27px;font-size:11px;color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+.focusOverflowActions>button:hover{background:color-mix(in srgb,var(--accent) 15%,var(--panel))}
+.focusOverflowActions svg{width:13px;height:13px}
+@media(min-width:851px){
+ .workspace[data-desk-fit] .focus > #focus-panel-day{display:flex;flex-direction:column;overflow:clip}
+ .workspace[data-desk-fit] #focus-panel-day>.panelHead{flex:none}
+ .workspace[data-desk-fit] #focus-panel-day>.focusOverflow{flex:1 1 0%;min-height:0}
+}
+

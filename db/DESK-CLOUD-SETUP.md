@@ -1,0 +1,19 @@
+# Private desk cloud setup (not provisioned)
+
+Local-only use requires nothing. Do not copy production data into a preview or test project. This is a deployment foundation; it is not connected to a live provider.
+
+1. Choose a **dedicated** Supabase project. Disable public signups and anonymous sign-in. Create exactly one confirmed email/password owner account through Supabase Auth's admin UI. The owner should enter their own password; never store the password in source or deployment variables. Use a short access-token lifetime and the provider's rate limits. This integration does not implement MFA, public registration, or long-lived refresh sessions.
+2. On a disposable test project, apply `desk-cloud.sql` once via the SQL editor. It grants the authenticated role only SELECT on owner-scoped workspace/backups and the atomic save RPC. Add the expected owner UUID through an administrator SQL session: `insert into public.desk_cloud_owners(owner_id) values ('OWNER_UUID');`. Do not grant the user write access to this allowlist. Do not expose `desk_private` as a Data API schema. For the reminder sender only, grant service-role SELECT to the workspace as covered in its migration.
+3. Deploy with these **server-only** environment variables for the exact approved hostname, not a shared preview:
+   - `DESK_CLOUD_ENABLED=true`
+   - `DESK_SUPABASE_URL=https://YOUR_PROJECT.supabase.co`
+   - `DESK_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…` (never the service-role/secret key).
+   - `DESK_CLOUD_OWNER_ID=OWNER_UUID`.
+   - `DESK_CLOUD_ORIGIN=https://YOUR_DESK_HOST` (exact origin, no path).
+4. Sign in at `/cloud-login`. Configured deployments gate the workspace and its documentation screenshots, while public static bundles contain no cloud data. Before real deployment, review bundled demo fixtures and replace any private text; also enable provider-side deployment protection if the static application itself must be private. Sign out removes the web session cookie, but does **not** erase offline browser data. Use a private browser profile on shared machines.
+5. Export the existing desk JSON backup first. A different origin cannot read the old origin's localStorage. To move from localhost, import that file into the signed-in workspace's local state, then choose the device copy in Settings → Data → Private cloud sync and confirm. To use the same cloud data on a second device, select the cloud copy instead. Merely signing in never uploads a local record. Set up and link only the devices you want synced.
+6. Verify with account A vs an unauthorized test account, concurrent revisions, a losing write, linking two browsers, and backup export/import. Test an offline edit then reconnect. Auth is checked by Supabase for each data request; origin, schema, size, and revision are verified. Version conflicts preserve both copies and require an explicit choice; they are not auto-merged.
+7. Up to 20 prior revisions are retained automatically on successful writes. Backups are recoverable as JSON through Settings → Data and can be restored via the existing JSON import flow. They share the same database, so retain independent offline JSON exports for disaster recovery. No additional snapshot is created while data is unchanged.
+8. Cloud payload cap is 3 MiB; larger workspaces remain local and can use the existing file export. Automatic sync is debounced while the site is open, checks focused devices periodically, and retries when a connection returns. If the owner session expires, sign in again to continue syncing; local progress is unchanged.
+
+Official references: [Supabase Auth API](https://github.com/supabase/auth/blob/master/openapi.yaml), [Data API security](https://supabase.com/docs/guides/api/securing-your-api), [Vercel Function body limits](https://vercel.com/docs/functions/limitations).

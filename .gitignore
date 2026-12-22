@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+.vercel/
+out-pages/
+.desk-pages-stage-*/
+.desk-preview-*/
+
+# Local reference images, unverified artwork and personal exports
+/public/docs/
+/public/day-icons/v1.svg
+/public/day-icons/t3-star.svg
+/public/day-icons/gift.svg
+personal-desk-backup*.json
+personal-desk-recovery*.txt
+*.pem
+*.key

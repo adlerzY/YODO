@@ -1,0 +1,39 @@
+
+.libraryFolders{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));
+ gap:7px;margin:0 0 10px;
+}
+.libraryFolderCard{
+ display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:5px 8px;
+ border:1px solid var(--edge);background:var(--panel);text-align:start;font-size:12px;
+ transition:background-color 130ms ease,border-color 130ms ease;
+}
+.libraryFolderCard:is(:hover,[data-folder-over]){background:var(--accent-wash);border-color:var(--accent-edge,var(--accent))}
+.libraryFolderCard[data-folder-over]{box-shadow:inset 0 0 0 1px var(--accent)}
+.libraryFolderIcon{
+ flex:none;display:grid;place-items:center;inline-size:30px;block-size:30px;border-radius:6px;
+ color:var(--folder-tone,var(--sub));background:var(--bg);
+}
+.libraryFolderCard strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.libraryFolderCard small{flex:none;color:var(--sub);font-size:10px;white-space:nowrap}
+.workspace[data-content-view=list]:not([data-folder-view]) .libraryFolders{grid-template-columns:minmax(0,1fr)}
+@media(max-width:540px){.libraryFolders{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.libraryFolderCard{padding-inline:5px;gap:4px}.libraryFolderIcon{inline-size:26px}}
+@media(max-width:320px){.libraryFolders{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.libraryFolderCard{transition:none}}
+
+/* Folder sizing is independent of files' grid/list mode. */
+.workspace[data-folder-view=large] .libraryFolders{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:9px}
+.workspace[data-folder-view=large] .libraryFolderCard{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:1fr auto;align-content:space-between;align-items:end;
+ min-height:104px;gap:6px 9px;padding:10px 12px;border-radius:10px;
+}
+.workspace[data-folder-view=large] .libraryFolderIcon{grid-column:1/-1;align-self:start;inline-size:42px;block-size:40px;border-radius:8px}
+.workspace[data-folder-view=large] .libraryFolderIcon svg{width:26px;height:26px}
+.workspace[data-folder-view=large] .libraryFolderCard strong{font-size:13px}
+@media(max-width:540px){
+ .workspace[data-folder-view=large] .libraryFolders{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .workspace[data-folder-view=large] .libraryFolderCard{min-height:91px;padding:8px;gap:5px}
+ .workspace[data-folder-view=large] .libraryFolderIcon{inline-size:36px;block-size:34px}
+}
+@media(max-width:320px){.workspace[data-folder-view=large] .libraryFolders{grid-template-columns:minmax(0,1fr)}}
+

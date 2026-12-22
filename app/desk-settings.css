@@ -1,0 +1,119 @@
+.settingsSwitch .settingsToggle{position:relative;display:inline-flex;flex:0 0 42px;width:42px;height:24px;cursor:pointer}
+.settingsSwitch .settingsToggle>input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;opacity:0}
+.settingsToggleTrack{pointer-events:none;position:absolute;inset:0;background:#363636;border:1px solid #616161;border-radius:20px;transition:background .16s ease,border-color .16s ease}
+.settingsToggleTrack::after{content:'';position:absolute;inset-block-start:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#c9c9c9;transition:inset-inline-start .16s ease,background .16s ease}
+.settingsToggle>input:checked+.settingsToggleTrack{background:var(--accent);border-color:var(--accent)}
+.settingsToggle>input:checked+.settingsToggleTrack::after{inset-inline-start:21px;background:#102019}
+.settingsToggle>input:focus-visible+.settingsToggleTrack{outline:2px solid var(--accent);outline-offset:3px}
+.settingsBackupActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.settingsRestorePreview{border:1px solid var(--edge-hot);background:var(--bg);border-radius:8px;margin-top:8px;padding:10px;display:grid;gap:7px}
+.settingsRestorePreview h3,.settingsRestorePreview .settingsStats{margin:0}
+.settingsRestorePreview p{font-size:12px;color:var(--sub)}
+.settingsRestoreFilename{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;color:var(--sub);font-size:12px}
+.settingsRestoreNotice{color:var(--accent);font-size:12px;padding:8px 0}
+@media(max-width:420px){.settingsActionRow:has(.settingsBackupActions){align-items:flex-start;flex-direction:column}.settingsBackupActions{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.settingsToggleTrack,.settingsToggleTrack::after{transition:none}}
+.settingsRestoreDate{color:var(--sub);font-size:12px}
+
+.settingsThemeColor{display:grid;gap:8px;min-width:0;margin:0 0 12px;padding:8px 10px 10px;border:1px solid var(--edge-hot,var(--edge));border-radius:9px}
+.settingsThemeColor legend{padding-inline:6px;color:var(--text);font-size:13px;font-weight:700}
+.settingsThemeColor p{margin:0;color:var(--sub);font-size:11px}
+.settingsThemePresets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.settingsThemeSwatch{display:grid;justify-items:center;gap:4px;min-width:0;padding:5px 1px;font-size:10px;overflow-wrap:anywhere}
+.settingsThemeSwatch i{width:20px;height:20px;border-radius:50%;border:1px solid #fff4}
+.settingsThemeSwatch[aria-pressed=true]{border-color:var(--accent);background:var(--accent-wash);color:var(--accent)}
+.settingsThemeControls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.deskSettingsDialog .settingsThemePicker{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11px}
+.settingsThemePicker input[type=color]{width:31px;height:24px;padding:1px;cursor:pointer}
+.settingsThemePicker output{font:11px/1.3 monospace;color:var(--sub)}
+.settingsThemeControls button{font-size:11px;padding:4px 5px}
+@media(max-width:385px){.settingsThemePresets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.settingsLanguage{display:grid;grid-template-columns:1fr minmax(0,240px);align-items:center;gap:7px;margin:0 0 12px}
+.settingsLanguage>strong{font-size:13px;font-weight:650}
+.settingsLanguage>p{grid-column:1/-1;color:var(--sub);font-size:11px;line-height:1.55;margin:0}
+.settingsLanguageTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--edge);background:var(--bg);border-radius:9px;min-width:0}
+.settingsLanguageTabs>button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;background:transparent;border:1px solid transparent;color:var(--sub);padding:3px 4px;font-size:12px}
+.settingsLanguageTabs>button[aria-pressed=true]{color:var(--accent);background:var(--accent-wash);border-color:var(--accent-edge)}
+.settingsLanguageTabs[data-frame-ready]>button[aria-pressed=true]{background:transparent;border-color:transparent}
+.settingsFlag{width:24px;height:16px;flex:none;border-radius:3px;box-shadow:0 0 0 1px #ffffff22;overflow:hidden}
+@media(max-width:420px){.settingsLanguage{grid-template-columns:1fr}.settingsLanguage>p{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.settingsAdvancedBody,.settingsAdvancedTrigger svg{transition:none}}
+
+
+/* Wide, dual-pane settings: only the selected section scrolls on desktop. */
+dialog.entryDialog.deskSettingsDialog{
+ width:min(960px,calc(100vw - 32px));height:min(670px,calc(100dvh - 32px));
+ max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
+ padding:0;border-radius:14px;overflow:hidden;color:var(--text);background:var(--panel);
+}
+dialog.entryDialog.deskSettingsDialog[open]{display:flex;flex-direction:column;gap:0}
+.deskSettingsDialog>.entryHeader{flex:none;padding:12px 16px;min-height:60px;border-bottom:1px solid var(--edge)}
+.deskSettingsDialog>.entryHeader h2{font-size:17px}
+.deskSettingsDialog>.entryHeader small{display:block;color:var(--sub);font-size:11px}
+.settingsBody{display:grid;grid-template-columns:215px minmax(0,1fr);flex:1 1 0;min-height:0;min-width:0}
+.deskSettingsDialog nav.settingsSidebar{
+ display:block;position:relative;min-width:0;width:100%;margin:0;padding:14px 10px;
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+ border:0;border-inline-end:1px solid var(--edge);border-radius:0;white-space:normal;
+ justify-self:stretch;background:color-mix(in srgb,var(--panel) 65%,var(--bg));
+}
+.settingsNavGroup{display:grid;gap:2px;margin-bottom:12px}
+.settingsNavLabel{padding:3px 8px;color:var(--sub);font-size:10px;font-weight:650;line-height:1.55}
+.deskSettingsDialog .settingsSidebar button{
+ display:flex;align-items:center;gap:8px;min-height:33px;width:100%;min-width:0;text-align:start;padding:5px 8px;
+ border:1px solid transparent;border-radius:6px;color:var(--text);background:transparent;font-size:12px;line-height:1.4;
+}
+.settingsSidebar button svg{flex:none;color:var(--sub)}
+.settingsSidebar button span{min-width:0;overflow-wrap:anywhere}
+.deskSettingsDialog .settingsSidebar button:hover{background:var(--hover)}
+.deskSettingsDialog .settingsSidebar button[aria-selected=true]{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash);font-weight:650}
+.settingsSidebar button[aria-selected=true] svg{color:inherit}
+.settingsSidebar button:focus-visible{outline-offset:-2px}
+.settingsMobileNav{display:none}
+.settingsBody>.settingsContent{
+ min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;
+ padding:20px 24px 26px;background:var(--panel);
+}
+.settingsSectionIntro{display:flex;align-items:center;gap:11px;margin:0 0 15px;padding:0 0 15px;border-bottom:1px solid var(--edge)}
+.settingsSectionIcon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--accent-edge);background:var(--accent-wash);color:var(--accent)}
+.settingsSectionIntro h2{margin:0;font-size:19px;line-height:1.35}
+.settingsSectionIntro p{margin:3px 0 0;color:var(--sub);font-size:12px}
+.settingsGroup{margin:0 0 15px;padding:0}
+.settingsGroup h3{margin:0 0 3px;padding:0 1px;color:var(--text);font-size:13px;font-weight:700}
+.settingsGroup .settingsSwitch,.settingsChoiceRow{min-height:42px}
+.settingsGroup .settingsHint{margin:6px 0 11px;padding:0 5px}
+.settingsSwitch[data-disabled]{color:var(--sub)}
+.settingsToggle>input:disabled,.settingsSwitch[data-disabled]>.settingsToggle{cursor:not-allowed}
+.settingsToggle>input:disabled+.settingsToggleTrack{opacity:.52}
+.settingsToggle>input:checked+.settingsToggleTrack::after{background:var(--accent-ink,#102019)}
+.settingsChoiceRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 5px;border-bottom:1px solid var(--edge);font-size:12px}
+.settingsChoiceButtons{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;max-width:65%}
+.settingsChoiceButtons button{min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}
+.settingsChoiceButtons button[aria-pressed=true]{color:var(--accent);border-color:var(--accent-edge);background:var(--accent-wash)}
+.deskSettingsDialog .settingsThemeColor{padding:0 1px 5px;border:0;border-radius:0}
+.deskSettingsDialog .settingsThemeColor legend{padding:0;margin:0 0 5px}
+.settingsThemePresets{max-width:580px}
+.settingsThemeControls{margin-top:5px;max-width:580px}
+.settingsLanguage{padding:9px 5px;border-bottom:1px solid var(--edge)}
+.settingsBody .settingsPaletteRow{max-width:620px}
+.settingsBody .settingsDanger{margin-top:22px}
+@media(max-width:680px){
+ dialog.entryDialog.deskSettingsDialog{width:calc(100vw - 16px);height:min(700px,calc(100dvh - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:11px}
+ .deskSettingsDialog>.entryHeader{min-height:53px;padding:8px 10px}
+ .deskSettingsDialog>.entryHeader h2{font-size:15px}
+ .deskSettingsDialog>.entryHeader small{display:none}
+ .settingsBody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .deskSettingsDialog nav.settingsSidebar{display:none}
+ .deskSettingsDialog .settingsMobileNav{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-width:0;padding:7px 10px;border-bottom:1px solid var(--edge);background:var(--bg);font-size:11px;
+ }
+ .settingsMobileNav .deskSelect{width:min(195px,63%);min-width:0}.settingsMobileNav .deskSelectTrigger{font-size:12px}
+ .settingsBody>.settingsContent{padding:13px 10px 24px;scrollbar-gutter:auto}
+ .settingsSectionIntro{gap:7px;margin-bottom:11px;padding-bottom:11px}
+ .settingsSectionIcon{width:30px;height:30px}
+ .settingsSectionIntro h2{font-size:16px}
+ .settingsSectionIntro p{font-size:11px}
+}
+
