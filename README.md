@@ -4,13 +4,13 @@
 
 # YODO
 
-**A bilingual calendar, Markdown notebook and visual canvas in one workspace.**
+**A bilingual calendar, Markdown notebook and visual canvas for everyone.**
 
 Link a task to its notes, schedule it across several dates and review your progress over the year. Use the app in Persian or English without creating an account.
 
 English uses Gregorian dates and Sunday-first weeks. Persian uses Jalali dates and Saturday-first weeks. Changing languages preserves existing schedules. New monthly and yearly rules use the calendar active when you create them. The daily rollover and reminders follow Tehran time.
 
-[Live demo](https://yodo-demo.vercel.app/demo/?lang=en) · [Playground](https://yodo-demo.vercel.app/playground/?lang=en) · [دموی فارسی](https://yodo-demo.vercel.app/demo/?lang=fa) · [GitHub Pages](https://adlerzy.github.io/YODO/) · [Get started](#get-started) · [What’s inside](#whats-inside) · [Static preview](#static-preview) · [راهنمای فارسی](#fa)
+[Open YODO](https://yodo-demo.vercel.app/demo/?lang=en) · [Documentation](https://adlerzy.github.io/YODO/guide/) · [مستندات فارسی](https://adlerzy.github.io/YODO/guide/fa/) · [استفاده آنلاین فارسی](https://yodo-demo.vercel.app/demo/?lang=fa) · [GitHub Pages](https://adlerzy.github.io/YODO/) · [Get started](#get-started) · [What’s inside](#whats-inside) · [Static preview](#static-preview) · [راهنمای فارسی](#fa)
 
 [![Release](https://img.shields.io/github/v/release/adlerzY/YODO?include_prereleases&style=flat-square)](https://github.com/adlerzY/YODO/releases) [![Stars](https://img.shields.io/github/stars/adlerzY/YODO?style=flat-square)](https://github.com/adlerzY/YODO/stargazers) ![Local-first](https://img.shields.io/badge/data-local--first-1ba76b?style=flat-square) [![Next.js 16.5.1](https://img.shields.io/badge/Next.js-16.5.1-black?logo=nextdotjs&style=flat-square)](package.json) ![Markdown](https://img.shields.io/badge/notes-Markdown-626262?logo=markdown&style=flat-square) ![Bilingual](https://img.shields.io/badge/languages-FA%20%2F%20EN-395f91?style=flat-square)
 
@@ -74,7 +74,7 @@ npm run preview:pages
 
 Open the printed URL and try `/YODO/#/bank`, `/YODO/#/board` and `/YODO/#/archive`. Refreshing preserves the route. A link to a file only works in a workspace containing that file. Move between browsers with a JSON backup.
 
-The [Vercel demo](https://yodo-demo.vercel.app/demo/) presents the actual app in read-only mode. The [Playground](https://yodo-demo.vercel.app/playground/) allows browser-local edits in an isolated sandbox. GitHub Pages remains the project introduction with a lightweight sample workspace with Gregorian and Jalali calendars, knowledge bank, canvas, archive and search, served from docs/. It has no application API, login, editor, or personal data. Its curated sample fixture can be updated by the repository owner; see [demo maintenance](docs/demo/OWNER.md). The manual static-build workflow is for self-hosting verification only and does not publish to the official showcase.
+The [public YODO app](https://yodo-demo.vercel.app/demo/) is available to everyone with browser-local editing and storage, without an account. Start with sample entries or organize your own work; your changes never affect other users, shared fixture data, or private cloud accounts. GitHub Pages remains the project introduction with a lightweight sample workspace with Gregorian and Jalali calendars, knowledge bank, canvas, archive and search, served from docs/. It has no application API, login, editor, or personal data. Its curated sample fixture can be updated by the repository owner; see [demo maintenance](docs/demo/OWNER.md). The manual static-build workflow is for self-hosting verification only and does not publish to the official showcase.
 
 <a id="fa"></a>
 
