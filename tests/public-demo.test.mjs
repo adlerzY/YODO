@@ -39,3 +39,26 @@ test('Persian month/year boundaries and Saturday week use shared Gregorian date 
  assert.equal(weekOffset('2026-03-22',false),0);
 });
 
+
+test('a previously saved public demo retains its dates and records; continuing an occurrence does not touch other storage namespaces',async()=>{
+ const {readDesk,writeDesk}=await import('../app/desk-storage.mjs');
+ const {continueTasks}=await import('../app/desk-reschedule.mjs');
+ const {showcaseSeed,withoutShowcaseSamples}=await import('../scripts/showcase-seed.mjs');
+ const date='2026-04-15',destination='2026-12-25',key='desk-pages:/playground:yodo-personal-desk-v1';
+ const original=showcaseSeed(date,'en'),task=original.items.find(i=>i.kind==='task'&&!i.archived);
+ assert.ok(task);
+ const foreignKey='some-other-workspace',foreign='untouched';
+ const memory=new Map([[key,JSON.stringify(original)],[foreignKey,foreign]]);
+ const storage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
+ const old=readDesk(storage,key,()=>{throw Error('must not reseed existing workspace')});
+ assert.deepEqual(old.data,original);
+ const continued=continueTasks(old.data,[task.id+'@'+task.day],destination);
+ assert.equal(continued.added,1);
+ assert.equal(writeDesk(storage,key,old,continued.data),null);
+ assert.equal(memory.get(foreignKey),foreign);
+ const reloaded=readDesk(storage,key,()=>{throw Error('must not reseed after reload')}).data;
+ assert.deepEqual(reloaded.done,original.done);
+ assert.ok(reloaded.items.find(i=>i.id===task.id).scheduledDays.includes(task.day));
+ assert.ok(reloaded.items.find(i=>i.id===task.id).scheduledDays.includes(destination));
+ assert.ok(withoutShowcaseSamples(reloaded).items.some(i=>i.id===task.id));
+});

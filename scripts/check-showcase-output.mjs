@@ -40,3 +40,12 @@ test('start fresh removes pristine samples, not edits, links or user notes',asyn
  const personal={items:[own],boards:[],done:{}};
  assert.equal(withoutShowcaseSamples(personal),personal);
 });
+
+test('showcase preserves the published local storage namespace and preloads its local font',async()=>{
+ const base=new URL('demo/',root),html=await readFile(new URL('index.html',base),'utf8');
+ assert.match(html,/rel="preload"[^>]*href="\/demo\/fonts\/Vazirmatn-Medium\.woff2"/);
+ const dir=new URL('_next/static/chunks/',base),files=await readdir(dir,{recursive:true});
+ const source=(await Promise.all(files.filter(f=>f.endsWith('.js')).map(f=>readFile(new URL(f.replaceAll('\\','/'),dir),'utf8')))).join('\n');
+ assert.ok(source.includes('desk-pages:/playground:yodo-personal-desk-v1'),'published browser storage key must stay stable');
+ assert.doesNotMatch(source,/(?:adler|preview)-personal-desk-v1/,'private workspace namespaces must not enter the public bundle');
+});

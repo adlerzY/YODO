@@ -305,7 +305,8 @@ html[data-desk-cursor] body,html[data-desk-cursor] body *{cursor:crosshair!impor
 .stagedDock .clearTasks{font-size:11px;color:var(--sub)}
 .stagedDock .batchSteps button{min-width:0}
 .stagedDock .dockLead strong{white-space:nowrap}
-.stagedDock:has(.taskBatchActions):not(:has(.batchSteps)){width:min(580px,calc(100vw - 24px))}
+.stagedDock:has(.taskBatchActions):not(:has(.batchSteps)){width:min(720px,calc(100vw - 24px))}
+@media(max-width:600px){.list li .taskMoveAction{width:26px;height:26px}}
 @keyframes passivePeek{from{opacity:.68}to{opacity:1}}
 .popFrame:not([data-pinned])>.pop{animation:passivePeek 70ms ease-out}
 @media(max-width:980px){.batchBar.stagedDock:has(.taskBatchActions){flex-wrap:wrap}.stagedDock .taskBatchActions{flex-wrap:wrap}.stagedDock .batchSteps:has(+.taskBatchActions){flex-basis:100%}}

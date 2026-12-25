@@ -1,14 +1,16 @@
 'use client';
+import {skipCloudRead} from './desk-sync-policy.mjs';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {cloudRequest,readCloudLink,snapshotHash,writeCloudLink} from './desk-cloud-client.mjs';
 
 export default function useDeskCloud({data,onAdopt,ready=true}){
- const latest=useRef(data),adopt=useRef(onAdopt),busy=useRef(false),epoch=useRef(0),linkRef=useRef(null);
+ const latest=useRef(data),adopt=useRef(onAdopt),busy=useRef(false),epoch=useRef(0),linkRef=useRef(null),lastContact=useRef(null);
  const [session,setSession]=useState(null),[linked,setLinked]=useState(false),[remote,setRemote]=useState(null);
  const [status,setStatus]=useState('idle'),[lastSync,setLastSync]=useState(null),[error,setError]=useState('');
  latest.current=data;adopt.current=onAdopt;
  const changeLink=useCallback(next=>{
   linkRef.current=next;
+  if(!next)lastContact.current=null;
   writeCloudLink(next);
   setLinked(Boolean(next));
  },[]);
@@ -30,7 +32,7 @@ export default function useDeskCloud({data,onAdopt,ready=true}){
   }catch(e){fail(e)}
  },[changeLink,fail]);
  useEffect(()=>{if(ready)refreshSession()},[ready,refreshSession]);
- const sync=useCallback(async()=>{
+ const sync=useCallback(async({automatic=false,dirtyOnly=false}={})=>{
   const base=linkRef.current;
   if(!session?.signedIn||!base||busy.current||status==='conflict')return;
   busy.current=true;
@@ -38,6 +40,7 @@ export default function useDeskCloud({data,onAdopt,ready=true}){
   try{
    const hash=await snapshotHash(mine);
    if(epoch.current!==generation)return;
+   if(skipCloudRead({sameHash:hash===base.hash,automatic,dirtyOnly,lastContact:lastContact.current}))return;
    setStatus('syncing');
    if(hash!==base.hash){
     const saved=await cloudRequest({method:'PUT',body:{revision:base.revision,snapshot:mine}});
@@ -59,7 +62,7 @@ export default function useDeskCloud({data,onAdopt,ready=true}){
     }
     setLastSync(fetched.updatedAt);
    }
-   setError('');setStatus('synced');
+   lastContact.current=Date.now();setError('');setStatus('synced');
   }catch(e){
    if(epoch.current===generation){
     fail(e);
@@ -69,14 +72,15 @@ export default function useDeskCloud({data,onAdopt,ready=true}){
  },[session,changeLink,fail,status==='conflict']);
  useEffect(()=>{
   if(!ready||!linked||!session?.signedIn)return;
-  const timer=setTimeout(sync,900);
+  const timer=setTimeout(()=>sync({automatic:true,dirtyOnly:true}),900);
   return()=>clearTimeout(timer);
  },[data,ready,linked,session,sync]);
  useEffect(()=>{
   if(!ready||!linked||!session?.signedIn)return;
-  const timer=setInterval(()=>{if(document.visibilityState==='visible')sync()},45000);
-  window.addEventListener('focus',sync);window.addEventListener('online',sync);
-  return()=>{clearInterval(timer);window.removeEventListener('focus',sync);window.removeEventListener('online',sync)};
+  const check=()=>sync({automatic:true}),reconnect=()=>sync();
+  const timer=setInterval(()=>{if(document.visibilityState==='visible')reconnect()},45000);
+  window.addEventListener('focus',check);window.addEventListener('online',reconnect);
+  return()=>{clearInterval(timer);window.removeEventListener('focus',check);window.removeEventListener('online',reconnect)};
  },[ready,linked,session,sync]);
  const signIn=async(email,password)=>{
   if(busy.current)return;
@@ -113,7 +117,7 @@ export default function useDeskCloud({data,onAdopt,ready=true}){
    }
    if(generation!==epoch.current)return;
    changeLink({owner:session.owner,revision:saved.revision,hash});
-   setLastSync(saved.updatedAt);setRemote(null);setStatus('synced');
+   lastContact.current=Date.now();setLastSync(saved.updatedAt);setRemote(null);setStatus('synced');
   }catch(e){if(generation===epoch.current){fail(e);if(e.status===409)await reloadRemote();}}
   finally{busy.current=false;}
  };

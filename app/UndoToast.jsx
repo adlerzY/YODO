@@ -6,7 +6,7 @@ import './desk-undo.css';
 
 const labels={
  deleted:['مورد حذف شد','Item deleted'],created:['مورد اضافه شد','Item added'],edited:['تغییرات ذخیره شد','Changes saved'],
- archive:['وضعیت آرشیو تغییر کرد','Archive status changed'],status:['وضعیت فعالیت تغییر کرد','Activity status changed'],
+ continued:['ادامهٔ برنامه‌ها ثبت شد','Task occurrences added'],moved:['برنامه‌ها منتقل شدند','Tasks rescheduled'],archive:['وضعیت آرشیو تغییر کرد','Archive status changed'],status:['وضعیت فعالیت تغییر کرد','Activity status changed'],
  board:['بوم به‌روزرسانی شد','Canvas updated'],boardDeleted:['مورد از بوم حذف شد','Canvas element deleted'],boardSaved:['تغییرات بوم ذخیره شد','Canvas changes saved'],layout:['چیدمان ذخیره شد','Layout saved'],
  day:['تنظیمات روز ذخیره شد','Day settings saved'],category:['دسته‌بندی به‌روزرسانی شد','Category updated'],
  language:['زبان رابط تغییر کرد','Interface language changed'],saved:['تغییرات ذخیره شد','Changes saved'],erased:['داده‌ها پاک شدند','Desk cleared'],restored:['پشتیبان بازیابی شد','Backup restored'],

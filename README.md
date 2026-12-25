@@ -42,6 +42,8 @@ Your changes are stored in your own browser. They do not change the sample works
 
 The [GitHub Pages site](https://adlerzy.github.io/YODO/) introduces the project; the online app on Vercel is where you can edit and use it.
 
+To postpone an unfinished task or continue a completed one, use the calendar icon beside it. Select several tasks with Ctrl / Cmd or selection mode and choose **Move / continue**. Moving changes only the selected unfinished occurrence; continuing adds a new pending occurrence while preserving its original status. Both support undo.
+
 ## Run locally
 
 Node.js 20.9 or later is required (22 recommended).

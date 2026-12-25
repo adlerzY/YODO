@@ -92,3 +92,15 @@ test('cloud retains a multiday task, its links and per-date completion across sn
  assert.throws(()=>validateCloudSnapshot({...state,items:[{...task,scheduledDays:['2026-12-24']},memo]}),{status:422});
 });
 
+
+test('unchanged cloud polls request metadata only and changed polls return the exact newer snapshot',async()=>{
+ const row={revision:2,updated_at:'2026-12-22T00:00:00Z',snapshot:snap};
+ let selects=[];
+ const mock=async(url)=>{const u=new URL(url);assert.equal(u.searchParams.get('owner_id'),'eq.'+id);const field=u.searchParams.get('select');selects.push(field);return Response.json(field==='revision,updated_at'?[{revision:2,updated_at:row.updated_at}]:[{...row,revision:3}]);};
+ assert.deepEqual(await readCloudState(auth,2,mock),{revision:2,updatedAt:row.updated_at,unchanged:true});
+ assert.deepEqual(selects,['revision,updated_at']);selects=[];
+ assert.deepEqual(await readCloudState(auth,1,mock),{revision:3,updatedAt:row.updated_at,snapshot:snap});
+ assert.deepEqual(selects,['revision,updated_at','revision,updated_at,snapshot']);
+ selects=[];assert.equal((await readCloudState(auth,null,mock)).revision,3);assert.deepEqual(selects,['revision,updated_at,snapshot']);
+ assert.deepEqual(await readCloudState(auth,0,async()=>Response.json([])),{revision:0,updatedAt:null,snapshot:null});
+});

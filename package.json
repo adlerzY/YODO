@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --test",
     "build": "next build",
+    "prebuild:showcase": "node --test",
     "build:showcase": "node scripts/build-showcase.mjs && node --test scripts/check-showcase-output.mjs",
     "build:pages": "node scripts/build-desk-pages.mjs",
     "preview:pages": "node scripts/preview-desk-pages.mjs",

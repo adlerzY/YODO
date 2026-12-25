@@ -89,11 +89,23 @@ export function validateCloudSnapshot(snapshot){
  catch{throw new CloudError(422,'schema')}
 }
 export async function readCloudState(auth,version,fetcher=fetch){
- const res=await cloudFetch(auth.config,`/rest/v1/desk_workspaces?owner_id=eq.${auth.userId}&select=revision,updated_at,snapshot&limit=1`,{token:auth.token},fetcher);
- if(!res.ok)throw new CloudError(res.status===401?401:503,'upstream');
- const [row]=await res.json();
- if(!row)return {revision:0,updatedAt:null,snapshot:null};
- if(!revisionNumber(row.revision))throw new CloudError(503,'upstream');
+ const query=async fields=>{
+  const res=await cloudFetch(auth.config,`/rest/v1/desk_workspaces?owner_id=eq.${auth.userId}&select=${fields}&limit=1`,{token:auth.token},fetcher);
+  if(!res.ok)throw new CloudError(res.status===401?401:503,'upstream');
+  const [row]=await res.json();
+  if(row&&!revisionNumber(row.revision))throw new CloudError(503,'upstream');
+  return row;
+ };
+ const empty={revision:0,updatedAt:null,snapshot:null};
+ // An unchanged poll needs only revision metadata. A changed poll then reads
+ // the snapshot and its actual revision together, even across a concurrent write.
+ if(version!==null&&version!==undefined){
+  const metadata=await query('revision,updated_at');
+  if(!metadata)return empty;
+  if(metadata.revision===version)return {revision:metadata.revision,updatedAt:metadata.updated_at,unchanged:true};
+ }
+ const row=await query('revision,updated_at,snapshot');
+ if(!row)return empty;
  return row.revision===version?
   {revision:row.revision,updatedAt:row.updated_at,unchanged:true}:
   {revision:row.revision,updatedAt:row.updated_at,snapshot:validateCloudSnapshot(row.snapshot)};

@@ -8,4 +8,4 @@ export const metadata={
   apple:[{url:'/icons/desk-180.png',sizes:'180x180'}]
  }
 };
-export default function Layout({children}){return <html lang="fa" dir="rtl"><body>{children}</body></html>}
+export default function Layout({children}){return <html lang="fa" dir="rtl"><head><link rel="preload" href="/fonts/Vazirmatn-Medium.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body>{children}</body></html>}

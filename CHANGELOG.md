@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Move or continue individual and selected tasks on today, tomorrow or a custom date, preserving history, recurring rules and undo.
+- Faster monthly calendar indexing, early font loading, and smaller unchanged cloud checks for optional self-hosted sync.
+- Run regression tests before the hosted showcase build; preserve existing browser-local storage and keep the public demo isolated from all private workspaces.
+
+
 ## v0.1.0 — First public preview
 
 - Bilingual workspace with Gregorian and Jalali calendars, annual activity view, recurring tasks, Markdown knowledge bank and visual canvas.

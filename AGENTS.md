@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+
+## Public workspace release safety
+Read docs/WORKSPACE-DATA-COMPATIBILITY.md before changing schedules, storage or deployment. Preserve the existing published demo namespace, use synthetic fixtures only, and run npm run build:showcase (including prebuild and artifact checks) before publication.
