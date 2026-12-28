@@ -23,7 +23,8 @@ function localEditError(error,t){
  const english={
   'یکی از برنامه‌ها دیگه در دسترس نیست.':'One of the schedules is no longer available.',
   'عنوان و تاریخ شروع باید درست باشن.':'Enter a valid title and start date.',
-  'نوع تکرار معتبر نیست.':'Choose a valid repeat pattern.'
+  'نوع تکرار معتبر نیست.':'Choose a valid repeat pattern.',
+  'کار ماندگار فقط یک تاریخ دارد.':'A carry-forward task has just one date.'
  };
  return t(error,english[error]||'Unable to edit the selected schedules.');
 }
@@ -162,15 +163,15 @@ export default function AnnualManager({data,days,categories,onSave,onClose,catal
      <p className="managerHint">{t("ویرایش روی خود برنامه اعمال میشه، نه فقط نوبت‌های داخل این انتخاب. سابقهٔ تیک و رد موجه پاک نمیشه.","Edits apply to the entire schedule, not just the selected occurrences. Completion and excuse history stay unchanged.")}</p>
      {stage==='single'?<>
       <label>{t("عنوان","Title")}<input aria-label={t("عنوان برنامه","Schedule title")} required maxLength={120} value={draft.name} onChange={e=>patchDraft({name:e.target.value})}/></label>
-      <div className="managerEditGrid"><label>{t("تاریخ شروع","Start date")}<input type="date" aria-label={t("تاریخ شروع برنامه","Schedule start date")} required value={draft.day} onChange={e=>patchDraft({day:e.target.value})}/><small>{displayDate(draft.day)}</small></label>
+      <div className="managerEditGrid"><label>{t("تاریخ شروع","Start date")}<input type="date" aria-label={t("تاریخ شروع برنامه","Schedule start date")} required disabled={draft.carryForward===true&&!!data.done?.[draft.id+'@'+draft.day]} value={draft.day} onChange={e=>patchDraft({day:e.target.value})}/><small>{displayDate(draft.day)}</small></label>
        <label>{t("دسته‌بندی","Category")}<DeskSelect aria-label={t("دسته‌بندی برنامه","Schedule category")} value={draft.cat||''} onChange={e=>patchDraft({cat:e.target.value})}><option value="">{t("بدون دسته‌بندی","Uncategorized")}</option>{categories.map(([id,name,tone])=><option key={id} value={id} data-tone={tone}>{name}</option>)}</DeskSelect></label>
        <label>{t("ساعت","Time")}<input type="time" aria-label={t("ساعت برنامه","Schedule time")} value={draft.time||''} onChange={e=>patchDraft({time:e.target.value})}/></label></div>
       {draft.kind==='note'&&<label>{t("متن یادداشت","Note text")}<textarea rows={4} value={draft.body||''} onChange={e=>patchDraft({body:e.target.value})}/></label>}
-      <div className="managerDates"><strong>{t("تاریخ‌های دیگر","Other scheduled dates")}</strong>
+      {draft.carryForward===true?<p className="managerHint">{t('کار ماندگار فقط در روز جاری تا زمان انجام نمایش داده می‌شود.','A carry-forward task stays on Today until completed.')}</p>:<div className="managerDates"><strong>{t("تاریخ‌های دیگر","Other scheduled dates")}</strong>
       {draft.extraDates?.map(day=><button key={day} type="button" aria-label={t("برداشتن تاریخ ","Remove date ")+displayDate(day)} onClick={()=>patchDraft({extraDates:draft.extraDates.filter(x=>x!==day),datesTouched:true})}>{displayDate(day)} ×</button>)}
       <label>{t("افزودن تاریخ","Add a date")} <input type="date" value={draft.newDate||''} onChange={e=>patchDraft({newDate:e.target.value})}/></label>
-      <button type="button" disabled={!displayDate(draft.newDate)||draft.newDate===draft.day||draft.extraDates?.includes(draft.newDate)} onClick={()=>patchDraft({extraDates:[...(draft.extraDates||[]),draft.newDate].sort(),newDate:'',datesTouched:true})}>{t("افزودن","Add")}</button></div>
-      {draft.kind==='task'&&displayDate(draft.day)&&<RepeatEditor item={draft} setItem={ruleChanger}/>}
+      <button type="button" disabled={!displayDate(draft.newDate)||draft.newDate===draft.day||draft.extraDates?.includes(draft.newDate)} onClick={()=>patchDraft({extraDates:[...(draft.extraDates||[]),draft.newDate].sort(),newDate:'',datesTouched:true})}>{t("افزودن","Add")}</button></div>}
+      {draft.kind==='task'&&draft.carryForward!==true&&displayDate(draft.day)&&<RepeatEditor item={draft} setItem={ruleChanger}/>}
      </>:<>
       <div className="managerBulkRow">{flag('cat',t("یکسان کردن دسته‌بندی","Set a shared category"))}{fields.cat&&<DeskSelect aria-label={t("دسته‌بندی مشترک","Shared category")} required value={draft.cat} onChange={e=>patchDraft({cat:e.target.value})}><option value="">{t("انتخاب دسته‌بندی","Select a category")}</option>{categories.map(([id,name,tone])=><option key={id} value={id} data-tone={tone}>{name}</option>)}</DeskSelect>}</div>
       <div className="managerBulkRow">{flag('time',t("یکسان کردن ساعت","Set a shared time"))}{fields.time&&<><input aria-label={t("ساعت مشترک","Shared time")} type="time" value={draft.time} onChange={e=>patchDraft({time:e.target.value})}/><small>{t("اگر خالی باشه، ساعت قبلی پاک میشه.","Leave blank to clear the existing time.")}</small></>}</div>

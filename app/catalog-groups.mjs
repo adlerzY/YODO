@@ -6,7 +6,7 @@ export function groupCatalog(programs,locale){
  for(const program of programs){
   const i=program.item;
   // A recurring program has its own schedule. Only equivalent separate entries share a display row.
-  const key=(i.repeat&&i.repeat!=='none'||i.scheduledDays?.length>1)?JSON.stringify(['series',i.id]):JSON.stringify(['entries',normalize(i.name),(i.body||'').trim(),i.kind,!!i.document,i.cat||'',i.time||'']);
+  const key=(i.carryForward===true||i.repeat&&i.repeat!=='none'||i.scheduledDays?.length>1)?JSON.stringify(['series',i.id]):JSON.stringify(['entries',normalize(i.name),(i.body||'').trim(),i.kind,!!i.document,i.cat||'',i.time||'']);
   if(!index.has(key))index.set(key,[]);
   index.get(key).push(program);
  }

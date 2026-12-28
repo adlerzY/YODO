@@ -17,6 +17,7 @@ export function editAnnualPrograms(data,patches,categories){
   if(Object.hasOwn(patch,'time'))item.time=patch.time;
   if(current.kind==='task')for(const field of scheduleKeys)if(Object.hasOwn(patch,field))item[field]=patch[field];
   const repeated=current.kind==='task'&&item.repeat&&item.repeat!=='none';
+  if(current.carryForward===true&&(repeated||patch.scheduledDays?.length||(data.done?.[id+'@'+current.day]&&item.day!==current.day)))return {error:'کار ماندگار فقط یک تاریخ دارد.',data};
   if(!item.name||!validQuickEnd(item.day,item.day))return {error:'عنوان و تاریخ شروع باید درست باشن.',data};
   if(Object.hasOwn(patch,'scheduledDays')){
    if(!Array.isArray(patch.scheduledDays)||patch.scheduledDays.some(day=>!validQuickEnd(day,day)))return {error:'عنوان و تاریخ شروع معتبر وارد کنید.',data};

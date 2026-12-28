@@ -1320,3 +1320,6 @@ body:has(>.workspace[data-route-loading]) > :is(.top,.workspace,.deskExplorer,.d
  dialog[open]{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
  dialog :is(input,textarea,select):focus{font-size:16px}
 }
+
+/* A low-contrast persistent-task option, not another repeating schedule. */
+.entryDialog label.carryOption{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--edge,#ffffff1a);border-radius:10px;margin:4px 0;cursor:pointer}.entryDialog .carryOption>input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;min-width:18px;min-height:18px;padding:0;margin:0;accent-color:var(--accent,#00dc64)}.entryDialog .carryOption>span{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}.entryDialog .carryOption strong{font-size:12px}.entryDialog .carryOption small{color:var(--sub);font-weight:400;line-height:1.55}.carryBadge{font-size:.68rem;color:var(--sub);border:1px solid var(--line,#ffffff1a);border-radius:6px;padding:2px 6px;white-space:nowrap;flex-shrink:0}

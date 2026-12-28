@@ -1,4 +1,6 @@
 import {taskProgress} from './activity-metrics.mjs';
+import {today} from './dates.mjs';
+import {canCheckTask,setTaskCompletion} from './carry-forward.mjs';
 
 export function rectBetween(x1,y1,x2,y2){
  const left=Math.min(x1,x2),right=Math.max(x1,x2),top=Math.min(y1,y2),bottom=Math.max(y1,y2);
@@ -18,14 +20,20 @@ export function sameSelection(a,b){
  const s=new Set(a);
  return b.every(k=>s.has(k));
 }
-export function selectedTaskRows(data,keys){
+export function selectedTaskRows(data,keys,now=today()){
  const wanted=new Set(keys),dates=[...new Set(keys.map(k=>k.slice(-10)))];
- return dates.flatMap(day=>taskProgress(data.items,data.done,data.passes,day).rows.filter(r=>wanted.has(r.key)));
+ return dates.flatMap(day=>taskProgress(data.items,data.done,data.passes,day,now).rows.filter(r=>wanted.has(r.key)));
 }
-export function completeSelected(data,keys){
- const targets=selectedTaskRows(data,keys).filter(r=>r.status!=='done');
+export function completeSelected(data,keys,now=today()){
+ const targets=selectedTaskRows(data,keys,now).filter(r=>r.status!=='done'&&canCheckTask(r.item,r.day,data.done,now));
  if(!targets.length)return data;
- const done={...data.done},passes={...data.passes};
- for(const r of targets){done[r.key]=true;delete passes[r.key];}
- return {...data,done,passes};
+ const ordinary=targets.filter(r=>r.item.carryForward!==true),carried=targets.filter(r=>r.item.carryForward===true);
+ let next=data;
+ if(ordinary.length){
+  const done={...data.done},passes={...data.passes};
+  for(const r of ordinary){done[r.key]=true;delete passes[r.key];}
+  next={...data,done,passes};
+ }
+ for(const r of carried)next=setTaskCompletion(next,r.item.id,r.day,true,now);
+ return next;
 }

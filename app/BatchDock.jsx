@@ -23,7 +23,7 @@ export default function BatchDock({days,jump,categories,palette,items,onApply,on
  const colors=[...Object.entries(dayColors).map(([id,[name,hex]])=>[id,{name,hex}]),...Object.entries(palette||{})];
  if(color.swatch&&!colors.some(([id])=>id===color.id))colors.push([color.id,color.swatch]);
  const currentColor=colors.find(([id])=>id===color.id)?.[1];
- const findSource=id=>items.find(i=>i.id===id&&!i.archived&&['task','note'].includes(i.kind));
+ const findSource=id=>items.find(i=>i.id===id&&i.carryForward!==true&&!i.archived&&['task','note'].includes(i.kind));
  const source=task.kind==='existing'?findSource(task.sourceId):null;
  const sharedPlan=plan.task?.kind==='existing';
  const confirmedSource=sharedPlan?findSource(plan.task.sourceId):null;
@@ -130,7 +130,7 @@ export default function BatchDock({days,jump,categories,palette,items,onApply,on
     {step==='task'&&<div className="batchFields">
      <DeskSelect aria-label={t("نوع تودو","Item type")} value={task.kind} onChange={e=>{setTask({...freshTask,kind:e.target.value});}}><option value="">{t("انتخاب نوع","Select a type")}</option><option value="task">{t("کارهایی برای انجام","Tasks")}</option><option value="note">{t("یادداشت","Note")}</option><option value="existing">{t("نمایش مورد موجود در روزهای انتخابی","Show an existing item on selected days")}</option><option value="pass">{t("رد موجه","Excused")}</option></DeskSelect>
      {task.kind==='existing'&&<>
-      <DeskSelect aria-label={t("کار، یادداشت یا سند موجود","Existing task, note or document")} value={source?.id||''} onChange={e=>setTask({kind:'existing',sourceId:e.target.value})}><option value="">{t("انتخاب مورد موجود","Choose an existing item")}</option>{items.filter(i=>!i.archived&&['task','note'].includes(i.kind)).map(i=><option key={i.id} value={i.id}>{i.name} · {itemKind(i)} · {title(i.day)}</option>)}</DeskSelect>
+      <DeskSelect aria-label={t("کار، یادداشت یا سند موجود","Existing task, note or document")} value={source?.id||''} onChange={e=>setTask({kind:'existing',sourceId:e.target.value})}><option value="">{t("انتخاب مورد موجود","Choose an existing item")}</option>{items.filter(i=>i.carryForward!==true&&!i.archived&&['task','note'].includes(i.kind)).map(i=><option key={i.id} value={i.id}>{i.name} · {itemKind(i)} · {title(i.day)}</option>)}</DeskSelect>
       <small title={t("همان مورد به این تاریخ‌ها وصل می‌شود؛ نسخهٔ تازه‌ای ساخته نمی‌شود.","These dates share the original item; no copies are created.")}>{shareCount} · {t("بدون ساخت نسخهٔ تازه","No copies")}</small>
      </>}
      {task.kind==='pass'&&<button type="button" onClick={()=>onPass(days,(keys,reason)=>confirm('task',{kind:'pass',reason,keys}))}>{t("انتخاب کارها و دلیل رد…","Select tasks and enter a reason…")}</button>}

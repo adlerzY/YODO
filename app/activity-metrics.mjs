@@ -1,7 +1,8 @@
-import {applies,fa,hasRecurrence} from './dates.mjs';
+import {applies,fa,hasRecurrence,today} from './dates.mjs';
+import {projectCarryItems} from './carry-forward.mjs';
 export const occurrenceKey=(id,day)=>id+'@'+day;
-export function taskProgress(items,done={},passes={},day){
- const rows=[];
+export function taskProgress(items,done={},passes={},day,now=today()){
+ const rows=[];items=projectCarryItems(items,done,now);
  for(const item of items){if(item.kind!=='task')continue;const key=occurrenceKey(item.id,day);const pass=passes?.[key];const completed=Boolean(done?.[key]);if(!completed&&!pass&&(item.archived||!applies(item,day)))continue;rows.push({item,key,day,pass,status:completed?'done':pass?'pass':'pending'});}
  const rank={done:0,pass:1,pending:2};
  rows.sort((a,b)=>rank[a.status]-rank[b.status]||(a.item.time||'99').localeCompare(b.item.time||'99'));
@@ -15,7 +16,8 @@ export function annualChecklistStatus(day,today,progress){
 
 // Group one-off tasks once, retaining source order for ties. Historical
 // statuses can outlive a schedule change, including on an archived task.
-export function progressByDay(items,done={},passes={},dates){
+export function progressByDay(items,done={},passes={},dates,now=today()){
+ items=projectCarryItems(items,done,now);
  const buckets=new Map(dates.filter(Boolean).map(day=>[day,[]]));
  if(!buckets.size)return {};
  const history=new Map();
@@ -42,5 +44,5 @@ export function progressByDay(items,done={},passes={},dates){
   }
   for(const day of days)buckets.get(day)?.push(item);
  }
- return Object.fromEntries(Array.from(buckets,([day,rows])=>[day,taskProgress(rows,done,passes,day)]));
+ return Object.fromEntries(Array.from(buckets,([day,rows])=>[day,taskProgress(rows,done,passes,day,now)]));
 }

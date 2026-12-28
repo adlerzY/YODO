@@ -85,7 +85,7 @@ export function normalizeDeskEntries(data){
   if(typeof item?.id!=='string'||!item.id||item.id.includes('@')||ids.has(item.id))return data;
   ids.add(item.id);
   if((item.kind!=='task'&&item.kind!=='note')||typeof item.name!=='string'||!item.name||
-    (item.repeat&&item.repeat!=='none')||item.skippedDays?.length)continue;
+    item.carryForward===true||(item.repeat&&item.repeat!=='none')||item.skippedDays?.length)continue;
   const days=schedule(item);if(!days)continue;
   const key=fingerprint(item);
   if(!groups.has(key))groups.set(key,[]);

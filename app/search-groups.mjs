@@ -9,7 +9,7 @@ export function searchGroups(items, query){
  const groups=new Map();
  for(const item of items){
   if(!normalize(item.name+' '+(item.body||'')).includes(q))continue;
-  const recurrence=item.repeat&&item.repeat!=='none';
+  const recurrence=item.carryForward===true||item.repeat&&item.repeat!=='none';
   const key=recurrence?item.id:JSON.stringify([normalize(item.name),(item.body||'').trim(),item.kind,!!item.document,item.cat,item.time||'',!!item.archived]);
   const list=groups.get(key)||[];list.push(item);groups.set(key,list);
  }
@@ -19,6 +19,7 @@ export function dateSummary(list,locale){
  const days=[...new Set(list.flatMap(item=>[item.day,...explicitDays(item)]).filter(Boolean))].sort();
  const x=list[0],start=days[0],end=days.at(-1),n=days.length;
  if(!n)return '';
+ if(list.length===1&&x.carryForward===true)return (locale==='en'||locale?.lang==='en')?'Until completed · '+(locale?.title||gregorianTitle)(start):'تا انجام شدن · '+title(start);
  if(locale==='en'||locale?.lang==='en'){
   const enTitle=locale?.title||gregorianTitle, enFa=locale?.fa||((n)=>String(n)), weekdays=locale?.weekdays||['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
   if(list.length===1&&x.repeat&&x.repeat!=='none'){

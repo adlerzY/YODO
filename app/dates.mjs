@@ -37,6 +37,7 @@ export function explicitDays(item){
  return normalizeScheduledDays(hasRecurrence(item)?item.scheduledDays:[item.day,...(Array.isArray(item.scheduledDays)?item.scheduledDays:[])]);
 }
 export function scheduleItemOnDays(item,days){
+ if(item.carryForward===true)return item;
  const requested=normalizeScheduledDays(days);
  if(!requested.length)return item;
  const recurring=hasRecurrence(item),dates=normalizeScheduledDays([...explicitDays(item),...requested]);

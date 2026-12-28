@@ -2,7 +2,7 @@ import {applies,explicitDays,hasRecurrence,isDateKey,normalizeScheduledDays,sche
 import {occurrenceKey} from './activity-metrics.mjs';
 import {selectedTaskRows} from './desk-selection.mjs';
 
-export const continuableTasks=(data,keys)=>selectedTaskRows(data,[...new Set(keys)].filter(k=>typeof k==='string'&&isDateKey(k.slice(-10)))).filter(r=>!r.item.archived&&(r.status!=='pending'||applies(r.item,r.day)));
+export const continuableTasks=(data,keys)=>selectedTaskRows(data,[...new Set(keys)].filter(k=>typeof k==='string'&&isDateKey(k.slice(-10)))).filter(r=>!r.item.archived&&r.item.carryForward!==true&&(r.status!=='pending'||applies(r.item,r.day)));
 export const movableTasks=(data,keys)=>continuableTasks(data,keys).filter(r=>r.status==='pending');
 
 /** Add a new occurrence of the same task, preserving every historical record. */

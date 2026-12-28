@@ -1,8 +1,10 @@
-import {applies,hasRecurrence} from './dates.mjs';
+import {applies,hasRecurrence,today} from './dates.mjs';
+import {projectCarryItems} from './carry-forward.mjs';
 
 /** Same order and historic visibility as the month view's per-day scan.
  * One-off entries are bucketed once, and only recurrence rules visit every day. */
-export function entriesByDay(items,done={},passes={},dates){
+export function entriesByDay(items,done={},passes={},dates,now=today()){
+ items=projectCarryItems(items,done,now);
  const buckets=new Map(dates.map(day=>[day,[]]));
  if(!buckets.size)return {};
  const history=new Map();

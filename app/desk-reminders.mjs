@@ -1,4 +1,5 @@
 import {add,applies} from './dates.mjs';
+import {projectCarryItems} from './carry-forward.mjs';
 
 /** Scheduling follows the same Tehran wall time as the desk calendar. */
 const wallClock=new Intl.DateTimeFormat('en-CA-u-nu-latn-hc-h23',{
@@ -23,7 +24,7 @@ export function dueDeskReminders(data,instant=new Date(),{lookbackMinutes=3,limi
  const days=[{date:clock.date,offset:0}];
  if(clock.minute<window)days.push({date:add(clock.date,-1),offset:-1440});
  const results=[];
- for(const item of data.items){
+ for(const item of projectCarryItems(data.items,data.done,clock.date)){
   if(item?.kind!=='task'||item.archived||typeof item.id!=='string'||!item.id||typeof item.name!=='string'||typeof item.day!=='string')continue;
   const minute=minuteFor(item.time);
   if(minute===null)continue;

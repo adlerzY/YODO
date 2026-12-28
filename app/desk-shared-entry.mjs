@@ -6,8 +6,8 @@ const identity=item=>JSON.stringify([item.name?.trim(),item.body??'',item.kind,B
 /** Creating identical content on new dates extends an unambiguous original.
  * Existing separate entries with overlapping dates or different content remain distinct. */
 export function addOrScheduleEntry(items,draft){
- if(!draft||recurring(draft))return {items:[...items,draft],item:draft};
- const matches=items.filter(item=>!recurring(item)&&identity(item)===identity(draft));
+ if(!draft||draft.carryForward===true||recurring(draft))return {items:[...items,draft],item:draft};
+ const matches=items.filter(item=>item.carryForward!==true&&!recurring(item)&&identity(item)===identity(draft));
  if(matches.length!==1)return {items:[...items,draft],item:draft};
  const source=matches[0];
  let item=scheduleItemOnDays(source,explicitDays(draft));

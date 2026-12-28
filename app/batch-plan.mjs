@@ -33,10 +33,10 @@ export function applyBatchPlan(data,days,plan,{newId,now,at}){
  const task=plan.task;
  if(task?.kind==='pass'){
   const approved=new Set(task.keys);
-  const keys=dates.filter(date=>date<=now).flatMap(date=>taskProgress(data.items,data.done,data.passes,date).rows.filter(r=>r.status==='pending'&&approved.has(r.key)).map(r=>r.key));
+  const keys=dates.filter(date=>date<=now).flatMap(date=>taskProgress(data.items,data.done,data.passes,date,now).rows.filter(r=>r.item.carryForward!==true&&r.status==='pending'&&approved.has(r.key)).map(r=>r.key));
   next.passes=applyPasses(data.done,data.passes,keys,task.reason,at);
  }else if(task?.kind==='existing'||task?.from){
-  const source=(data.items||[]).find(i=>i.id===(task.sourceId??task.from)&&!i.archived&&(i.kind==='note'||i.kind==='task'));
+  const source=(data.items||[]).find(i=>i.id===(task.sourceId??task.from)&&i.carryForward!==true&&!i.archived&&(i.kind==='note'||i.kind==='task'));
   if(source){
    const item=scheduleItemOnDays(source,dates);
    if(item!==source)next.items=data.items.map(i=>i.id===source.id?item:i);

@@ -1,10 +1,11 @@
 import {add,applies,gregorianTitle,first,title,weekIndex} from './dates.mjs';
+import {projectCarryItems} from './carry-forward.mjs';
 
 export const REPORT_TYPES={all:'همه',pass:'رد موجه',unfinished:'انجام‌نشده'};
 
 export function buildAnnualReport({dates,now,items,done={},passes={}}) {
   const valid=new Set(dates.filter(d=>typeof d==='string'&&d<=now));
-  const taskMap=new Map(items.filter(i=>i.kind==='task').map(i=>[i.id,i]));
+  const taskMap=new Map(projectCarryItems(items,done,now).filter(i=>i.kind==='task').map(i=>[i.id,i]));
   const raw={};
   function add(day,entry){(raw[day]??=[]).push(entry);}
   for(const [key,pass] of Object.entries(passes)) {
@@ -57,7 +58,7 @@ function addStatus(stats,status){stats[status]++;stats.total++;}
 export function buildPerformanceReport({now,items=[],done={},passes={},days=365,lang}) {
   if(!now||days<1)return {week:[],month:[]};
   const periods={week:new Map(),month:new Map()};
-  const tasks=items.filter(item=>item.kind==='task');
+  const tasks=projectCarryItems(items,done,now).filter(item=>item.kind==='task');
   for(let offset=days-1;offset>=0;offset--){
     const day=add(now,-offset);
     const starts={week:add(day,-weekIndex(day,lang)),month:first(day,lang)};

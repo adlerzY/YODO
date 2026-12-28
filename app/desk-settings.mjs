@@ -44,11 +44,12 @@ const unique=(v,key)=>new Set(v.map(key)).size===v.length;
 const repeatKinds=['none','daily','weekly','monthly','bimonthly','yearly'];
 const validScheduledDays=(value,item)=>list(value,day)&&value.length>0&&unique(value,d=>d)&&
  ((item.kind==='task'&&item.repeat&&item.repeat!=='none')||(value.includes(item.day)&&value.every(d=>d>=item.day)));
-const itemFields=['id','day','name','kind','cat','time','body','repeat','repeatCalendar','repeatUntil','weekdays','monthMode','monthOrdinal','scheduledDays','skippedDays','document','archived','demo','links','folderId','vaultId'];
+const itemFields=['id','day','name','kind','cat','time','body','repeat','repeatCalendar','repeatUntil','weekdays','monthMode','monthOrdinal','scheduledDays','skippedDays','carryForward','document','archived','demo','links','folderId','vaultId'];
 const isItem=v=>fields(v,itemFields)&&id(v.id)&&day(v.day)&&label(v.name,120)&&['task','note'].includes(v.kind)&&
  opt(v.cat,x=>x===''||id(x))&&opt(v.time,x=>x===''||typeof x==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(x))&&opt(v.body,x=>str(x,500000))&&
  opt(v.repeat,x=>repeatKinds.includes(x))&&opt(v.repeatUntil,x=>x===''||day(x))&&opt(v.weekdays,x=>list(x,n=>Number.isInteger(n)&&n>=0&&n<=6,7))&&
  opt(v.repeatCalendar,x=>['gregory','persian'].includes(x))&&opt(v.monthMode,x=>['date','nth','all'].includes(x))&&opt(v.monthOrdinal,x=>[-1,1,2,3,4].includes(x))&&
+ opt(v.carryForward,x=>flag(x)&&(!x||(v.kind==='task'&&(!v.repeat||v.repeat==='none')&&!v.scheduledDays?.length&&!v.skippedDays?.length)))&&
  opt(v.scheduledDays,x=>validScheduledDays(x,v))&&opt(v.skippedDays,x=>list(x,day))&&opt(v.document,flag)&&opt(v.archived,flag)&&opt(v.demo,flag)&&opt(v.links,x=>list(x,id))&&opt(v.folderId,x=>v.kind==='note'&&(x===''||validFolderId(x)))&&opt(v.vaultId,x=>v.kind==='note'&&validVaultReference(x));
 const category=v=>Array.isArray(v)&&v.length===3&&id(v[0])&&label(v[1],32)&&hex(v[2]);
 const swatch=v=>fields(v,['name','hex'])&&label(v.name,32)&&hex(v.hex);
